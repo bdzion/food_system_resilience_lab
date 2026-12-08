@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use or refer to this prototype, please cite it as below."
+title: "Food System Resilience Observatory: a guided prototype for vulnerability assessment and stress testing"
+type: software
+authors:
+  - family-names: "Bodrud-Doza"
+    given-names: "Md"
+    affiliation: "Arrell Food Institute, University of Guelph"
+version: 0.1.0
+date-released: 2026-12-08
+repository-code: "https://github.com/bdzion/food_system_resilience_observatory"

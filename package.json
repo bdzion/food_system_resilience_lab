@@ -1,0 +1,12 @@
+{
+  "name": "food-system-resilience-observatory",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A guided, plain-language prototype for food-system vulnerability assessment and stress testing.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/model.test.mjs",
+    "serve": "python3 -m http.server 8000"
+  },
+  "engines": { "node": ">=18" }
+}
