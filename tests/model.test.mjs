@@ -129,3 +129,26 @@ test('every storyline in data/storylines.json runs and is internally consistent'
     assert.ok(st.reserve.accessibleSteps <= st.reserve.nominalSteps, `${st.id}: accessible reserve exceeds nominal`);
   }
 });
+
+test('live monitoring configuration matches the storylines, registry and snapshot', () => {
+  const mon = JSON.parse(readFileSync(new URL('../data/monitoring.json', import.meta.url)));
+  const stories = JSON.parse(readFileSync(new URL('../data/storylines.json', import.meta.url)));
+  const reg = JSON.parse(readFileSync(new URL('../data/indicators.json', import.meta.url)));
+  const snap = JSON.parse(readFileSync(new URL('../data/monitoring-snapshot.json', import.meta.url)));
+  const regIds = new Set(reg.indicators.map((i) => i.id));
+  const snapIds = new Set(snap.indicators.map((i) => i.id));
+  for (const st of stories.storylines) {
+    const feeds = mon.scenarios[st.id];
+    assert.ok(Array.isArray(feeds) && feeds.length > 0, `${st.id}: no monitoring feeds`);
+    for (const f of feeds) assert.ok(mon.feeds[f], `${st.id}: unknown feed ${f}`);
+  }
+  for (const [id, f] of Object.entries(mon.feeds)) {
+    assert.ok(regIds.has(f.indicator), `${id}: registry has no indicator ${f.indicator}`);
+    assert.ok(snapIds.has(id), `${id}: missing from monitoring-snapshot.json`);
+    assert.ok(f.source && f.label, `${id}: label and source are required`);
+  }
+  for (const i of reg.indicators) {
+    const live = Object.values(mon.feeds).some((f) => f.indicator === i.id);
+    assert.equal(!!i.monitored, live, `${i.id}: "monitored" flag disagrees with monitoring.json`);
+  }
+});

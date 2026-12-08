@@ -1,0 +1,33 @@
+{
+  "note": "Live monitoring feeds. Readings come from the Canada Food System Observatory, which collects them from official sources several times a day. Weather alerts are also checked directly with Environment and Climate Change Canada when the page opens. These are observed values, unlike the illustrative values elsewhere on the site.",
+  "observatory": {
+    "name": "Canada Food System Observatory",
+    "site": "https://bdzion.github.io/canada-food-system-observatory/",
+    "data": "https://bdzion.github.io/canada-food-system-observatory/data/indicators.json"
+  },
+  "weatherAlerts": {
+    "name": "Environment and Climate Change Canada",
+    "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=2000&lang=en"
+  },
+  "feeds": {
+    "rail_freight": { "label": "Grain moved by rail", "indicator": "rail-performance", "source": "Statistics Canada, rail freight (table 23-10-0216)" },
+    "grain_stocks": { "label": "Grain in elevators and terminals", "indicator": "grain-stocks", "source": "Canadian Grain Commission, Grain Statistics Weekly" },
+    "grain_exports": { "label": "Grain shipped through ports", "indicator": "port-delays", "source": "Canadian Grain Commission, Grain Statistics Weekly" },
+    "diesel": { "label": "Diesel prices", "indicator": "fuel-energy", "source": "Statistics Canada, monthly average retail prices (table 18-10-0001)" },
+    "world_fertilizer": { "label": "World fertilizer prices", "indicator": "fertilizer-price", "source": "World Bank, commodity price data (Pink Sheet)" },
+    "farm_inputs": { "label": "Farm input prices in Canada", "indicator": "fertilizer-price", "source": "Statistics Canada, farm input price index (table 18-10-0258)" },
+    "exchange_rate": { "label": "The Canadian dollar", "indicator": "exchange-rate", "source": "Bank of Canada, daily exchange rates (Valet API)" },
+    "sea_lanes": { "label": "Ships through key sea lanes", "indicator": "shipping-chokepoints", "source": "International Monetary Fund, PortWatch" },
+    "weather_alerts": { "label": "Weather alerts in effect", "indicator": "extreme-weather", "source": "Environment and Climate Change Canada, weather alerts" },
+    "food_mfg_inventory": { "label": "Stock held by food processors", "indicator": "processor-stocks", "source": "Statistics Canada, monthly survey of manufacturing (table 16-10-0047)" },
+    "food_affordability": { "label": "Grocery prices compared with wages", "indicator": "food-prices", "source": "Statistics Canada, Consumer Price Index and Labour Force Survey" },
+    "prairie_drought": { "label": "Drought on the Prairies", "indicator": "drought-extent", "source": "Agriculture and Agri-Food Canada, Canadian Drought Monitor" },
+    "world_prices": { "label": "World food and energy prices", "indicator": "commodity-prices", "source": "World Bank, commodity price data (Pink Sheet)" }
+  },
+  "scenarios": {
+    "grain-rail": ["rail_freight", "grain_stocks", "grain_exports", "diesel"],
+    "fertilizer": ["world_fertilizer", "farm_inputs", "exchange_rate", "sea_lanes"],
+    "cold-chain": ["weather_alerts", "food_mfg_inventory", "diesel", "food_affordability"],
+    "drought": ["prairie_drought", "weather_alerts", "world_prices", "food_affordability"]
+  }
+}

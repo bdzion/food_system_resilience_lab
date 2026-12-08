@@ -3,7 +3,8 @@
   "availabilityLabels": {
     "public": "Published regularly",
     "partial": "Partly available",
-    "gap": "Data gap"
+    "gap": "Data gap",
+    "monitored": "Monitored automatically"
   },
   "roles": {
     "pressure": {
@@ -103,7 +104,8 @@
       "unit": "% of farmland",
       "source": "Agriculture and Agri-Food Canada, Canadian Drought Monitor",
       "frequency": "Monthly",
-      "availability": "public"
+      "availability": "public",
+      "monitored": true
     },
     {
       "id": "soil-moisture",
@@ -114,7 +116,8 @@
       "unit": "% of normal",
       "source": "Satellite and weather-model products; provincial crop reports",
       "frequency": "Weekly",
-      "availability": "public"
+      "availability": "public",
+      "monitored": false
     },
     {
       "id": "extreme-weather",
@@ -125,7 +128,8 @@
       "unit": "Warnings in effect",
       "source": "Environment and Climate Change Canada",
       "frequency": "Daily",
-      "availability": "public"
+      "availability": "public",
+      "monitored": true
     },
     {
       "id": "irrigation",
@@ -136,7 +140,8 @@
       "unit": "% of allocation",
       "source": "Provincial water agencies",
       "frequency": "Seasonal",
-      "availability": "partial"
+      "availability": "partial",
+      "monitored": false
     },
     {
       "id": "crop-diversity",
@@ -147,7 +152,8 @@
       "unit": "Index",
       "source": "Agriculture and Agri-Food Canada, Annual Crop Inventory",
       "frequency": "Yearly",
-      "availability": "public"
+      "availability": "public",
+      "monitored": false
     },
     {
       "id": "yield-outlook",
@@ -158,7 +164,8 @@
       "unit": "% of 5-year average",
       "source": "Statistics Canada crop estimates; provincial crop reports",
       "frequency": "Monthly in season",
-      "availability": "public"
+      "availability": "public",
+      "monitored": false
     },
     {
       "id": "farm-finances",
@@ -169,7 +176,8 @@
       "unit": "Debt and cash measures",
       "source": "Statistics Canada farm financial surveys; Farm Credit Canada",
       "frequency": "Yearly",
-      "availability": "partial"
+      "availability": "partial",
+      "monitored": false
     },
     {
       "id": "feed-stocks",
@@ -180,7 +188,8 @@
       "unit": "Weeks of feed",
       "source": "No regular public source; would need provincial or industry surveys",
       "frequency": "Not collected",
-      "availability": "gap"
+      "availability": "gap",
+      "monitored": false
     },
     {
       "id": "disease-outbreaks",
@@ -191,7 +200,8 @@
       "unit": "Infected premises",
       "source": "Canadian Food Inspection Agency",
       "frequency": "As reported",
-      "availability": "public"
+      "availability": "public",
+      "monitored": false
     },
     {
       "id": "biosecurity",
@@ -202,7 +212,8 @@
       "unit": "Days to contain",
       "source": "Canadian Food Inspection Agency; industry exercises",
       "frequency": "After events",
-      "availability": "gap"
+      "availability": "gap",
+      "monitored": false
     },
     {
       "id": "fertilizer-imports",
@@ -213,7 +224,8 @@
       "unit": "% imported; number of main suppliers",
       "source": "Statistics Canada trade data; Fertilizer Canada",
       "frequency": "Monthly",
-      "availability": "public"
+      "availability": "public",
+      "monitored": false
     },
     {
       "id": "fertilizer-stocks",
@@ -224,7 +236,8 @@
       "unit": "Weeks of seeding-season need",
       "source": "Statistics Canada fertilizer shipments survey; dealer inventories are not public",
       "frequency": "Quarterly at best",
-      "availability": "partial"
+      "availability": "partial",
+      "monitored": false
     },
     {
       "id": "fertilizer-price",
@@ -235,7 +248,8 @@
       "unit": "$ per tonne",
       "source": "World Bank commodity prices; provincial farm input price surveys",
       "frequency": "Monthly",
-      "availability": "public"
+      "availability": "public",
+      "monitored": true
     },
     {
       "id": "fuel-energy",
@@ -246,7 +260,8 @@
       "unit": "Price index",
       "source": "Statistics Canada; Natural Resources Canada",
       "frequency": "Monthly",
-      "availability": "public"
+      "availability": "public",
+      "monitored": true
     },
     {
       "id": "grain-stocks",
@@ -257,7 +272,8 @@
       "unit": "Tonnes; weeks of use",
       "source": "Statistics Canada stocks of principal field crops; Canadian Grain Commission",
       "frequency": "Three times a year; weekly for elevators",
-      "availability": "public"
+      "availability": "public",
+      "monitored": true
     },
     {
       "id": "storage-space",
@@ -268,7 +284,8 @@
       "unit": "Days until full",
       "source": "Canadian Grain Commission; Grain Monitoring Program",
       "frequency": "Weekly",
-      "availability": "partial"
+      "availability": "partial",
+      "monitored": false
     },
     {
       "id": "usable-reserve",
@@ -279,7 +296,8 @@
       "unit": "Days of need",
       "source": "Not measured today. Needs ownership, location and contract information",
       "frequency": "Not collected",
-      "availability": "gap"
+      "availability": "gap",
+      "monitored": false
     },
     {
       "id": "store-stock",
@@ -290,7 +308,8 @@
       "unit": "Days of sales",
       "source": "Held by retailers and distributors; not public",
       "frequency": "Not collected",
-      "availability": "gap"
+      "availability": "gap",
+      "monitored": false
     },
     {
       "id": "processing-concentration",
@@ -301,7 +320,8 @@
       "unit": "% of capacity",
       "source": "Agriculture and Agri-Food Canada; industry reports",
       "frequency": "Yearly",
-      "availability": "partial"
+      "availability": "partial",
+      "monitored": false
     },
     {
       "id": "spare-processing",
@@ -312,7 +332,8 @@
       "unit": "% unused capacity",
       "source": "Industry data; not public",
       "frequency": "Not collected",
-      "availability": "gap"
+      "availability": "gap",
+      "monitored": false
     },
     {
       "id": "import-dependence",
@@ -323,7 +344,8 @@
       "unit": "% imported; number of main suppliers",
       "source": "Statistics Canada trade data; FAO",
       "frequency": "Monthly",
-      "availability": "public"
+      "availability": "public",
+      "monitored": false
     },
     {
       "id": "export-restrictions",
@@ -334,7 +356,8 @@
       "unit": "Measures in force",
       "source": "World Trade Organization; Agricultural Market Information System; official notices",
       "frequency": "As announced",
-      "availability": "public"
+      "availability": "public",
+      "monitored": false
     },
     {
       "id": "alt-suppliers",
@@ -345,7 +368,8 @@
       "unit": "Number; share they could cover",
       "source": "Trade data plus route analysis",
       "frequency": "Yearly",
-      "availability": "partial"
+      "availability": "partial",
+      "monitored": false
     },
     {
       "id": "rail-performance",
@@ -356,7 +380,8 @@
       "unit": "% of orders filled",
       "source": "Ag Transport Coalition; Grain Monitoring Program",
       "frequency": "Weekly",
-      "availability": "public"
+      "availability": "public",
+      "monitored": true
     },
     {
       "id": "port-delays",
@@ -367,7 +392,8 @@
       "unit": "Vessels waiting; days",
       "source": "Port authorities; Grain Monitoring Program",
       "frequency": "Weekly",
-      "availability": "public"
+      "availability": "public",
+      "monitored": true
     },
     {
       "id": "alt-routes",
@@ -378,7 +404,8 @@
       "unit": "% of normal volume",
       "source": "Transport Canada; industry",
       "frequency": "After events",
-      "availability": "partial"
+      "availability": "partial",
+      "monitored": false
     },
     {
       "id": "backup-power",
@@ -389,7 +416,8 @@
       "unit": "Hours or days",
       "source": "Facility operators; not public",
       "frequency": "Not collected",
-      "availability": "gap"
+      "availability": "gap",
+      "monitored": false
     },
     {
       "id": "cold-transport",
@@ -400,7 +428,8 @@
       "unit": "Trucks available",
       "source": "Carriers; not public",
       "frequency": "Not collected",
-      "availability": "gap"
+      "availability": "gap",
+      "monitored": false
     },
     {
       "id": "food-prices",
@@ -411,7 +440,8 @@
       "unit": "Year-over-year change",
       "source": "Statistics Canada, Consumer Price Index",
       "frequency": "Monthly",
-      "availability": "public"
+      "availability": "public",
+      "monitored": true
     },
     {
       "id": "commodity-prices",
@@ -422,7 +452,8 @@
       "unit": "$ per tonne",
       "source": "World Bank; Agricultural Market Information System",
       "frequency": "Monthly",
-      "availability": "public"
+      "availability": "public",
+      "monitored": true
     },
     {
       "id": "exchange-rate",
@@ -433,7 +464,8 @@
       "unit": "US cents per Canadian dollar",
       "source": "Bank of Canada",
       "frequency": "Daily",
-      "availability": "public"
+      "availability": "public",
+      "monitored": true
     },
     {
       "id": "household-food-insecurity",
@@ -444,7 +476,8 @@
       "unit": "% of people",
       "source": "Statistics Canada, Canadian Income Survey",
       "frequency": "Yearly",
-      "availability": "public"
+      "availability": "public",
+      "monitored": false
     },
     {
       "id": "food-budget-share",
@@ -455,7 +488,8 @@
       "unit": "% of spending",
       "source": "Statistics Canada, Survey of Household Spending",
       "frequency": "Every two years",
-      "availability": "public"
+      "availability": "public",
+      "monitored": false
     },
     {
       "id": "remote-access",
@@ -466,7 +500,8 @@
       "unit": "Cost of a healthy food basket",
       "source": "Nutrition North Canada; community organisations",
       "frequency": "Yearly",
-      "availability": "partial"
+      "availability": "partial",
+      "monitored": false
     },
     {
       "id": "income-support",
@@ -477,7 +512,8 @@
       "unit": "% of eligible households reached",
       "source": "Federal and provincial program data",
       "frequency": "Yearly",
-      "availability": "partial"
+      "availability": "partial",
+      "monitored": false
     },
     {
       "id": "food-charity-demand",
@@ -488,7 +524,8 @@
       "unit": "Visits per month",
       "source": "Food Banks Canada, HungerCount",
       "frequency": "Yearly",
-      "availability": "public"
+      "availability": "public",
+      "monitored": false
     },
     {
       "id": "warning-lead",
@@ -499,7 +536,8 @@
       "unit": "Days or weeks",
       "source": "Review of past events",
       "frequency": "After events",
-      "availability": "gap"
+      "availability": "gap",
+      "monitored": false
     },
     {
       "id": "time-to-act",
@@ -510,7 +548,8 @@
       "unit": "Days or weeks",
       "source": "Not recorded today. Needs dated records of approvals and deliveries",
       "frequency": "Not collected",
-      "availability": "gap"
+      "availability": "gap",
+      "monitored": false
     },
     {
       "id": "agreed-plans",
@@ -521,7 +560,8 @@
       "unit": "Yes or no, by type of shock",
       "source": "Review of emergency plans",
       "frequency": "Yearly",
-      "availability": "gap"
+      "availability": "gap",
+      "monitored": false
     },
     {
       "id": "unmet-need",
@@ -532,7 +572,8 @@
       "unit": "Tonnes; days of need",
       "source": "Reconstruction of past events",
       "frequency": "After events",
-      "availability": "gap"
+      "availability": "gap",
+      "monitored": false
     },
     {
       "id": "recovery-time",
@@ -543,7 +584,8 @@
       "unit": "Days or weeks",
       "source": "Reconstruction of past events",
       "frequency": "After events",
-      "availability": "partial"
+      "availability": "partial",
+      "monitored": false
     },
     {
       "id": "resilience-investment",
@@ -554,7 +596,32 @@
       "unit": "$ per year; projects completed",
       "source": "Budget and program records",
       "frequency": "Yearly",
-      "availability": "partial"
+      "availability": "partial",
+      "monitored": false
+    },
+    {
+      "id": "shipping-chokepoints",
+      "domain": "logistics",
+      "name": "Ships through key sea lanes",
+      "question": "Are ships getting through the narrow sea lanes that carry fuel and fertilizer?",
+      "role": "pressure",
+      "unit": "Ships a day",
+      "source": "International Monetary Fund, PortWatch",
+      "frequency": "Weekly",
+      "availability": "public",
+      "monitored": true
+    },
+    {
+      "id": "processor-stocks",
+      "domain": "processing",
+      "name": "Stock held by food processors",
+      "question": "How much stock do food processors hold against what they ship?",
+      "role": "absorb",
+      "unit": "Ratio of stock to monthly shipments",
+      "source": "Statistics Canada, monthly survey of manufacturing",
+      "frequency": "Monthly",
+      "availability": "public",
+      "monitored": true
     }
   ]
 }
