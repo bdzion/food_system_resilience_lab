@@ -1,0 +1,567 @@
+{
+  "note": "Candidate indicators for a food-system vulnerability assessment. This is a working list, not a validated or complete one. Sources are candidates to be confirmed with each data holder.",
+  "availabilityLabels": {
+    "public": "Published regularly",
+    "partial": "Partly available",
+    "gap": "Not measured yet"
+  },
+  "roles": {
+    "pressure": {
+      "label": "What could hit us",
+      "technical": "Hazard",
+      "plain": "Events or pressures that can disrupt the food system."
+    },
+    "exposure": {
+      "label": "How exposed we are",
+      "technical": "Exposure and sensitivity",
+      "plain": "How much of the system is in the way of the pressure, and how badly it would be affected."
+    },
+    "absorb": {
+      "label": "Cushions that buy time",
+      "technical": "Absorptive capacity",
+      "plain": "Stocks, savings and spare room that let the system keep going for a while without changing how it works."
+    },
+    "adapt": {
+      "label": "Ways to work around it",
+      "technical": "Adaptive capacity",
+      "plain": "Other suppliers, routes or products the system can switch to."
+    },
+    "ready": {
+      "label": "Readiness to act early",
+      "technical": "Anticipatory capacity",
+      "plain": "Warnings, agreed plans, authority and money that allow action before the damage is done."
+    },
+    "change": {
+      "label": "Long-term strength",
+      "technical": "Transformative capacity",
+      "plain": "Deeper changes that remove a weakness instead of coping with it each time."
+    },
+    "outcome": {
+      "label": "What we are protecting",
+      "technical": "Protected outcome",
+      "plain": "The results that matter to people: food that is available, affordable and nutritious."
+    }
+  },
+  "domains": [
+    {
+      "id": "climate",
+      "name": "Weather and water"
+    },
+    {
+      "id": "ecology",
+      "name": "Land, soil and water resources"
+    },
+    {
+      "id": "farm",
+      "name": "Farm production"
+    },
+    {
+      "id": "bio",
+      "name": "Animal and plant disease, food safety"
+    },
+    {
+      "id": "inputs",
+      "name": "Farm inputs and energy"
+    },
+    {
+      "id": "storage",
+      "name": "Food reserves and storage"
+    },
+    {
+      "id": "processing",
+      "name": "Processing"
+    },
+    {
+      "id": "trade",
+      "name": "Trade"
+    },
+    {
+      "id": "logistics",
+      "name": "Transport and infrastructure"
+    },
+    {
+      "id": "markets",
+      "name": "Markets and the wider economy"
+    },
+    {
+      "id": "households",
+      "name": "Household access and fairness"
+    },
+    {
+      "id": "governance",
+      "name": "Government programs and social support"
+    },
+    {
+      "id": "readiness",
+      "name": "Readiness to act early"
+    },
+    {
+      "id": "outcomes",
+      "name": "Results and long-term change"
+    }
+  ],
+  "indicators": [
+    {
+      "id": "drought-extent",
+      "domain": "climate",
+      "name": "Area in drought",
+      "question": "How much farmland is short of moisture right now?",
+      "role": "pressure",
+      "unit": "% of farmland",
+      "source": "Agriculture and Agri-Food Canada, Canadian Drought Monitor",
+      "frequency": "Monthly",
+      "availability": "public"
+    },
+    {
+      "id": "soil-moisture",
+      "domain": "climate",
+      "name": "Soil moisture",
+      "question": "Is there enough water in the soil for the crop to keep growing?",
+      "role": "absorb",
+      "unit": "% of normal",
+      "source": "Satellite and weather-model products; provincial crop reports",
+      "frequency": "Weekly",
+      "availability": "public"
+    },
+    {
+      "id": "extreme-weather",
+      "domain": "climate",
+      "name": "Severe weather warnings",
+      "question": "Is a flood, storm or heat wave expected on a key farming area or route?",
+      "role": "pressure",
+      "unit": "Warnings in effect",
+      "source": "Environment and Climate Change Canada",
+      "frequency": "Daily",
+      "availability": "public"
+    },
+    {
+      "id": "irrigation",
+      "domain": "ecology",
+      "name": "Irrigation water security",
+      "question": "Can irrigated farms count on their water this season?",
+      "role": "absorb",
+      "unit": "% of allocation",
+      "source": "Provincial water agencies",
+      "frequency": "Seasonal",
+      "availability": "partial"
+    },
+    {
+      "id": "crop-diversity",
+      "domain": "ecology",
+      "name": "Variety of crops grown",
+      "question": "Does a region depend on one or two crops, or many?",
+      "role": "change",
+      "unit": "Index",
+      "source": "Agriculture and Agri-Food Canada, Annual Crop Inventory",
+      "frequency": "Yearly",
+      "availability": "public"
+    },
+    {
+      "id": "yield-outlook",
+      "domain": "farm",
+      "name": "Expected harvest",
+      "question": "Is this year's crop on track, compared with a normal year?",
+      "role": "exposure",
+      "unit": "% of 5-year average",
+      "source": "Statistics Canada crop estimates; provincial crop reports",
+      "frequency": "Monthly in season",
+      "availability": "public"
+    },
+    {
+      "id": "farm-finances",
+      "domain": "farm",
+      "name": "Farm financial cushion",
+      "question": "Can farms pay for a bad season without going under?",
+      "role": "absorb",
+      "unit": "Debt and cash measures",
+      "source": "Statistics Canada farm financial surveys; Farm Credit Canada",
+      "frequency": "Yearly",
+      "availability": "partial"
+    },
+    {
+      "id": "feed-stocks",
+      "domain": "farm",
+      "name": "Feed and hay on hand",
+      "question": "How many weeks of feed do livestock farms hold?",
+      "role": "absorb",
+      "unit": "Weeks of feed",
+      "source": "No regular public source; would need provincial or industry surveys",
+      "frequency": "Not collected",
+      "availability": "gap"
+    },
+    {
+      "id": "disease-outbreaks",
+      "domain": "bio",
+      "name": "Animal disease outbreaks",
+      "question": "Are there active outbreaks, and where?",
+      "role": "pressure",
+      "unit": "Infected premises",
+      "source": "Canadian Food Inspection Agency",
+      "frequency": "As reported",
+      "availability": "public"
+    },
+    {
+      "id": "biosecurity",
+      "domain": "bio",
+      "name": "Disease control readiness",
+      "question": "How fast can a region contain an outbreak?",
+      "role": "ready",
+      "unit": "Days to contain",
+      "source": "Canadian Food Inspection Agency; industry exercises",
+      "frequency": "After events",
+      "availability": "gap"
+    },
+    {
+      "id": "fertilizer-imports",
+      "domain": "inputs",
+      "name": "Reliance on imported fertilizer",
+      "question": "How much of a key fertilizer comes from outside Canada, and from how few suppliers?",
+      "role": "exposure",
+      "unit": "% imported; number of main suppliers",
+      "source": "Statistics Canada trade data; Fertilizer Canada",
+      "frequency": "Monthly",
+      "availability": "public"
+    },
+    {
+      "id": "fertilizer-stocks",
+      "domain": "inputs",
+      "name": "Fertilizer already in the country",
+      "question": "How much fertilizer is sitting at dealers and on farms before seeding?",
+      "role": "absorb",
+      "unit": "Weeks of seeding-season need",
+      "source": "Statistics Canada fertilizer shipments survey; dealer inventories are not public",
+      "frequency": "Quarterly at best",
+      "availability": "partial"
+    },
+    {
+      "id": "fertilizer-price",
+      "domain": "inputs",
+      "name": "Fertilizer price",
+      "question": "Is fertilizer becoming unaffordable for farms?",
+      "role": "pressure",
+      "unit": "$ per tonne",
+      "source": "World Bank commodity prices; provincial farm input price surveys",
+      "frequency": "Monthly",
+      "availability": "public"
+    },
+    {
+      "id": "fuel-energy",
+      "domain": "inputs",
+      "name": "Fuel and power price",
+      "question": "Are energy costs squeezing farms, processors and truckers?",
+      "role": "pressure",
+      "unit": "Price index",
+      "source": "Statistics Canada; Natural Resources Canada",
+      "frequency": "Monthly",
+      "availability": "public"
+    },
+    {
+      "id": "grain-stocks",
+      "domain": "storage",
+      "name": "Grain in storage",
+      "question": "How much grain is held on farms and in elevators?",
+      "role": "absorb",
+      "unit": "Tonnes; weeks of use",
+      "source": "Statistics Canada stocks of principal field crops; Canadian Grain Commission",
+      "frequency": "Three times a year; weekly for elevators",
+      "availability": "public"
+    },
+    {
+      "id": "storage-space",
+      "domain": "storage",
+      "name": "Spare storage space",
+      "question": "How long can elevators keep taking grain if nothing is moving out?",
+      "role": "absorb",
+      "unit": "Days until full",
+      "source": "Canadian Grain Commission; Grain Monitoring Program",
+      "frequency": "Weekly",
+      "availability": "partial"
+    },
+    {
+      "id": "usable-reserve",
+      "domain": "storage",
+      "name": "Reserve that can actually be used",
+      "question": "Of the stock that exists, how much can reach the people who need it, in time?",
+      "role": "absorb",
+      "unit": "Days of need",
+      "source": "Not measured today. Needs ownership, location and contract information",
+      "frequency": "Not collected",
+      "availability": "gap"
+    },
+    {
+      "id": "store-stock",
+      "domain": "storage",
+      "name": "Fresh food on hand in stores and warehouses",
+      "question": "How many days of fresh food does a region hold?",
+      "role": "absorb",
+      "unit": "Days of sales",
+      "source": "Held by retailers and distributors; not public",
+      "frequency": "Not collected",
+      "availability": "gap"
+    },
+    {
+      "id": "processing-concentration",
+      "domain": "processing",
+      "name": "Reliance on a few plants",
+      "question": "How much of a product goes through the two or three largest plants?",
+      "role": "exposure",
+      "unit": "% of capacity",
+      "source": "Agriculture and Agri-Food Canada; industry reports",
+      "frequency": "Yearly",
+      "availability": "partial"
+    },
+    {
+      "id": "spare-processing",
+      "domain": "processing",
+      "name": "Spare processing capacity",
+      "question": "If one plant stops, can others take the load?",
+      "role": "adapt",
+      "unit": "% unused capacity",
+      "source": "Industry data; not public",
+      "frequency": "Not collected",
+      "availability": "gap"
+    },
+    {
+      "id": "import-dependence",
+      "domain": "trade",
+      "name": "Reliance on imports",
+      "question": "How much of what we eat of this food is imported, and from how few countries?",
+      "role": "exposure",
+      "unit": "% imported; number of main suppliers",
+      "source": "Statistics Canada trade data; FAO",
+      "frequency": "Monthly",
+      "availability": "public"
+    },
+    {
+      "id": "export-restrictions",
+      "domain": "trade",
+      "name": "Trade restrictions in force",
+      "question": "Have other countries limited exports or added duties?",
+      "role": "pressure",
+      "unit": "Measures in force",
+      "source": "World Trade Organization; Agricultural Market Information System; official notices",
+      "frequency": "As announced",
+      "availability": "public"
+    },
+    {
+      "id": "alt-suppliers",
+      "domain": "trade",
+      "name": "Independent alternative suppliers",
+      "question": "Are there other suppliers that do not depend on the same port, route or country?",
+      "role": "adapt",
+      "unit": "Number; share they could cover",
+      "source": "Trade data plus route analysis",
+      "frequency": "Yearly",
+      "availability": "partial"
+    },
+    {
+      "id": "rail-performance",
+      "domain": "logistics",
+      "name": "Rail service for grain",
+      "question": "Are railways delivering the cars that shippers order?",
+      "role": "pressure",
+      "unit": "% of orders filled",
+      "source": "Ag Transport Coalition; Grain Monitoring Program",
+      "frequency": "Weekly",
+      "availability": "public"
+    },
+    {
+      "id": "port-delays",
+      "domain": "logistics",
+      "name": "Port delays",
+      "question": "Are ships waiting longer than usual to load?",
+      "role": "pressure",
+      "unit": "Vessels waiting; days",
+      "source": "Port authorities; Grain Monitoring Program",
+      "frequency": "Weekly",
+      "availability": "public"
+    },
+    {
+      "id": "alt-routes",
+      "domain": "logistics",
+      "name": "Other ways to move it",
+      "question": "Can trucks or another rail line or port carry part of the load?",
+      "role": "adapt",
+      "unit": "% of normal volume",
+      "source": "Transport Canada; industry",
+      "frequency": "After events",
+      "availability": "partial"
+    },
+    {
+      "id": "backup-power",
+      "domain": "logistics",
+      "name": "Backup power for cold storage",
+      "question": "How long can refrigerated warehouses run without the grid?",
+      "role": "absorb",
+      "unit": "Hours or days",
+      "source": "Facility operators; not public",
+      "frequency": "Not collected",
+      "availability": "gap"
+    },
+    {
+      "id": "cold-transport",
+      "domain": "logistics",
+      "name": "Spare refrigerated trucks",
+      "question": "Can refrigerated trucks be hired at short notice?",
+      "role": "adapt",
+      "unit": "Trucks available",
+      "source": "Carriers; not public",
+      "frequency": "Not collected",
+      "availability": "gap"
+    },
+    {
+      "id": "food-prices",
+      "domain": "markets",
+      "name": "Food prices",
+      "question": "Are grocery prices rising faster than usual?",
+      "role": "outcome",
+      "unit": "Year-over-year change",
+      "source": "Statistics Canada, Consumer Price Index",
+      "frequency": "Monthly",
+      "availability": "public"
+    },
+    {
+      "id": "commodity-prices",
+      "domain": "markets",
+      "name": "World crop prices",
+      "question": "Are world prices for staple crops rising sharply?",
+      "role": "pressure",
+      "unit": "$ per tonne",
+      "source": "World Bank; Agricultural Market Information System",
+      "frequency": "Monthly",
+      "availability": "public"
+    },
+    {
+      "id": "exchange-rate",
+      "domain": "markets",
+      "name": "Canadian dollar",
+      "question": "Is a weaker dollar making imported food and inputs more expensive?",
+      "role": "pressure",
+      "unit": "US cents per Canadian dollar",
+      "source": "Bank of Canada",
+      "frequency": "Daily",
+      "availability": "public"
+    },
+    {
+      "id": "household-food-insecurity",
+      "domain": "households",
+      "name": "Households struggling to afford food",
+      "question": "How many people live in households that cannot reliably afford enough food?",
+      "role": "outcome",
+      "unit": "% of people",
+      "source": "Statistics Canada, Canadian Income Survey",
+      "frequency": "Yearly",
+      "availability": "public"
+    },
+    {
+      "id": "food-budget-share",
+      "domain": "households",
+      "name": "Share of income spent on food",
+      "question": "How much room do lower-income households have to absorb higher prices?",
+      "role": "absorb",
+      "unit": "% of spending",
+      "source": "Statistics Canada, Survey of Household Spending",
+      "frequency": "Every two years",
+      "availability": "public"
+    },
+    {
+      "id": "remote-access",
+      "domain": "households",
+      "name": "Food access in remote communities",
+      "question": "Can remote and northern communities get fresh food at a price people can pay?",
+      "role": "outcome",
+      "unit": "Cost of a healthy food basket",
+      "source": "Nutrition North Canada; community organisations",
+      "frequency": "Yearly",
+      "availability": "partial"
+    },
+    {
+      "id": "income-support",
+      "domain": "governance",
+      "name": "Reach of income supports",
+      "question": "Do support programs reach the households that a price shock would hurt most?",
+      "role": "absorb",
+      "unit": "% of eligible households reached",
+      "source": "Federal and provincial program data",
+      "frequency": "Yearly",
+      "availability": "partial"
+    },
+    {
+      "id": "food-charity-demand",
+      "domain": "governance",
+      "name": "Demand on food banks",
+      "question": "Is demand on community food programs rising?",
+      "role": "outcome",
+      "unit": "Visits per month",
+      "source": "Food Banks Canada, HungerCount",
+      "frequency": "Yearly",
+      "availability": "public"
+    },
+    {
+      "id": "warning-lead",
+      "domain": "readiness",
+      "name": "Warning time",
+      "question": "How far ahead do we usually see this kind of disruption coming?",
+      "role": "ready",
+      "unit": "Days or weeks",
+      "source": "Review of past events",
+      "frequency": "After events",
+      "availability": "gap"
+    },
+    {
+      "id": "time-to-act",
+      "domain": "readiness",
+      "name": "Time needed to act",
+      "question": "Once someone decides, how long before help actually arrives?",
+      "role": "ready",
+      "unit": "Days or weeks",
+      "source": "Not recorded today. Needs dated records of approvals and deliveries",
+      "frequency": "Not collected",
+      "availability": "gap"
+    },
+    {
+      "id": "agreed-plans",
+      "domain": "readiness",
+      "name": "Plans and money agreed in advance",
+      "question": "Is there a plan that says who acts, on what signal, with what budget?",
+      "role": "ready",
+      "unit": "Yes or no, by type of disruption",
+      "source": "Review of emergency plans",
+      "frequency": "Yearly",
+      "availability": "gap"
+    },
+    {
+      "id": "unmet-need",
+      "domain": "outcomes",
+      "name": "Need that went unmet",
+      "question": "In past disruptions, how much food or feed did not arrive?",
+      "role": "outcome",
+      "unit": "Tonnes; days of need",
+      "source": "Reconstruction of past events",
+      "frequency": "After events",
+      "availability": "gap"
+    },
+    {
+      "id": "recovery-time",
+      "domain": "outcomes",
+      "name": "Time to recover",
+      "question": "How long did it take to get back to normal?",
+      "role": "outcome",
+      "unit": "Days or weeks",
+      "source": "Reconstruction of past events",
+      "frequency": "After events",
+      "availability": "partial"
+    },
+    {
+      "id": "resilience-investment",
+      "domain": "outcomes",
+      "name": "Investment in long-term fixes",
+      "question": "Are weak points being fixed between crises?",
+      "role": "change",
+      "unit": "$ per year; projects completed",
+      "source": "Budget and program records",
+      "frequency": "Yearly",
+      "availability": "partial"
+    }
+  ]
+}

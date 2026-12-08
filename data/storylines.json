@@ -1,0 +1,859 @@
+{
+  "note": "Storylines for the guided tour. Every number in this file is an ILLUSTRATIVE example chosen to show how the method works. None is a measurement, an estimate or a forecast. Replace with sourced values before any real use (see data/README.md).",
+  "interests": [
+    {
+      "id": "prices",
+      "label": "Food prices",
+      "hint": "What pushes prices up, and who feels it",
+      "storylines": [
+        "drought",
+        "fertilizer"
+      ],
+      "planned": [
+        "A jump in world wheat prices"
+      ]
+    },
+    {
+      "id": "inputs",
+      "label": "Farm inputs",
+      "hint": "Fertilizer, feed, fuel and other things farms must buy",
+      "storylines": [
+        "fertilizer"
+      ],
+      "planned": [
+        "A fuel or feed price spike"
+      ]
+    },
+    {
+      "id": "production",
+      "label": "Crop and livestock production",
+      "hint": "How much food farms can grow and raise",
+      "storylines": [
+        "drought",
+        "fertilizer"
+      ],
+      "planned": [
+        "An avian influenza outbreak"
+      ]
+    },
+    {
+      "id": "transport",
+      "label": "Moving and storing food",
+      "hint": "Rail, roads, ports, warehouses and cold storage",
+      "storylines": [
+        "grain-rail",
+        "cold-chain"
+      ],
+      "planned": [
+        "A port closure",
+        "Border delays for imported fruit and vegetables"
+      ]
+    },
+    {
+      "id": "access",
+      "label": "Food on the shelf and on the table",
+      "hint": "Whether households can find and afford food",
+      "storylines": [
+        "cold-chain",
+        "drought"
+      ],
+      "planned": [
+        "A sharp rise in grocery prices for low-income households"
+      ]
+    }
+  ],
+  "storylines": [
+    {
+      "id": "grain-rail",
+      "title": "A rail stoppage halts Prairie grain",
+      "option": "A rail stoppage",
+      "optionHint": "Trains that carry Prairie grain stop running",
+      "food": "Prairie grain",
+      "foodInSentence": "Prairie grain",
+      "place": "Western Canada",
+      "event": "a rail stoppage halts most grain trains",
+      "step": "day",
+      "protectedNeed": "Prairie grain keeps moving from farms to mills, feed users and ports",
+      "needShort": "grain movement",
+      "unmetPhrase": "of normal grain movement that does not happen",
+      "chain": [
+        {
+          "label": "Farms",
+          "detail": "Grain is harvested and stored in bins on the farm."
+        },
+        {
+          "label": "Country elevators",
+          "detail": "Local elevators buy grain and hold it until a train arrives."
+        },
+        {
+          "label": "Rail",
+          "detail": "Almost all Prairie grain travels long distances by train.",
+          "entry": true
+        },
+        {
+          "label": "Ports, mills and feed users",
+          "detail": "Grain is loaded on ships, milled into flour or used as animal feed."
+        },
+        {
+          "label": "Buyers and households",
+          "detail": "Customers abroad, and bread, pasta and meat at home."
+        }
+      ],
+      "indicators": [
+        {
+          "id": "rail-performance",
+          "value": "78% of orders filled",
+          "status": "thinning",
+          "note": "Below a normal week"
+        },
+        {
+          "id": "storage-space",
+          "value": "9 days until full",
+          "status": "thinning",
+          "note": "Space is not spread evenly between elevators"
+        },
+        {
+          "id": "grain-stocks",
+          "value": "Above average",
+          "status": "holding",
+          "note": "Plenty of grain exists; the issue is moving it"
+        },
+        {
+          "id": "alt-routes",
+          "value": "About 15% of normal volume",
+          "status": "low",
+          "note": "Trucks can carry only a small share"
+        },
+        {
+          "id": "port-delays",
+          "value": "12 vessels waiting",
+          "status": "thinning",
+          "note": "Each waiting ship adds cost"
+        },
+        {
+          "id": "agreed-plans",
+          "value": "Not measured yet",
+          "status": "unknown",
+          "note": "No public record of an agreed plan for this event"
+        }
+      ],
+      "reserve": {
+        "name": "Spare room in country elevators",
+        "unit": "days of normal grain movement",
+        "nominalSteps": 9,
+        "accessibleSteps": 6,
+        "whyDifferent": "Some elevators are already nearly full, and empty space in one region does not help farmers in another."
+      },
+      "warningLead": 3,
+      "warningText": "A strike or lockout notice gives a few days of warning.",
+      "horizon": 35,
+      "severity": [
+        {
+          "id": "mild",
+          "label": "Partial",
+          "lossPct": 50,
+          "plain": "about half of grain trains stop"
+        },
+        {
+          "id": "moderate",
+          "label": "Most trains",
+          "lossPct": 80,
+          "plain": "most grain trains stop"
+        },
+        {
+          "id": "severe",
+          "label": "Near total",
+          "lossPct": 95,
+          "plain": "almost all grain trains stop"
+        }
+      ],
+      "durations": [
+        {
+          "steps": 7,
+          "label": "1 week"
+        },
+        {
+          "steps": 14,
+          "label": "2 weeks"
+        },
+        {
+          "steps": 21,
+          "label": "3 weeks"
+        }
+      ],
+      "defaults": {
+        "severity": "moderate",
+        "duration": 14,
+        "response": "essential-service"
+      },
+      "responses": [
+        {
+          "id": "trucks",
+          "label": "Move grain by truck and other routes",
+          "plain": "Hire trucks and use any rail lines still running. Quick to start, but it can carry only a small share.",
+          "capacityPct": 15,
+          "lead": 2,
+          "authority": "Grain companies and shippers"
+        },
+        {
+          "id": "essential-service",
+          "label": "Run a minimum rail service for food and feed",
+          "plain": "An arrangement, agreed ahead of time, that keeps a reduced number of grain trains running. Carries much more, but takes longer to put in place.",
+          "capacityPct": 45,
+          "lead": 6,
+          "authority": "Railways, unions and the federal government together"
+        }
+      ],
+      "economics": {
+        "valuePerStep": 60,
+        "lossMultiplier": 2,
+        "premiumEarly": 0.1,
+        "premiumLate": 0.35,
+        "readiness": 20
+      },
+      "cascade": [
+        {
+          "label": "Elevators stop shipping",
+          "detail": "Grain keeps arriving from farms but nothing leaves.",
+          "trigger": "shockStart",
+          "evidence": "documented"
+        },
+        {
+          "label": "Elevators fill up",
+          "detail": "The fullest elevators stop buying. Farmers there cannot sell.",
+          "trigger": "reserveHalf",
+          "evidence": "documented"
+        },
+        {
+          "label": "No room left",
+          "detail": "Deliveries stop across the region. Farm income is delayed.",
+          "trigger": "reserveEmpty",
+          "evidence": "documented"
+        },
+        {
+          "label": "Ships wait and mills run short",
+          "detail": "Vessels sit idle at port at a daily cost. Mills and feed users draw down their own stocks.",
+          "trigger": "unmet:3",
+          "evidence": "plausible"
+        },
+        {
+          "label": "Lost sales and higher costs",
+          "detail": "Buyers abroad look elsewhere. Some costs reach flour, feed and meat prices.",
+          "trigger": "unmet:8",
+          "evidence": "judgement"
+        }
+      ],
+      "longTerm": [
+        {
+          "label": "More storage in the right places",
+          "detail": "Extra elevator and on-farm space where it runs out first.",
+          "tradeoff": "Costs money every year and is only needed in a bad one."
+        },
+        {
+          "label": "A standing agreement on minimum service",
+          "detail": "Decide before any dispute what must keep moving.",
+          "tradeoff": "Hard to negotiate; affects bargaining rights."
+        },
+        {
+          "label": "A second route to market",
+          "detail": "Capacity through another port or corridor that does not share the same weak point.",
+          "tradeoff": "Expensive, and only helps if it is truly independent."
+        }
+      ]
+    },
+    {
+      "id": "fertilizer",
+      "title": "Fertilizer imports are cut before seeding",
+      "option": "A fertilizer shortage",
+      "optionHint": "Imported fertilizer is cut off before spring seeding",
+      "food": "Field crops",
+      "foodInSentence": "field crops",
+      "place": "the Prairies and Eastern Canada",
+      "event": "imported fertilizer is cut off before spring seeding",
+      "step": "week",
+      "protectedNeed": "Fertilizer reaches farms in time for spring seeding",
+      "needShort": "fertilizer deliveries",
+      "unmetPhrase": "of seeding-season fertilizer that farms cannot get",
+      "chain": [
+        {
+          "label": "Suppliers abroad",
+          "detail": "Some key fertilizers are made in only a few countries.",
+          "entry": true
+        },
+        {
+          "label": "Ports and dealers",
+          "detail": "Fertilizer arrives by ship and rail and is stored by local dealers."
+        },
+        {
+          "label": "Farms",
+          "detail": "Farmers apply fertilizer in a short window around seeding."
+        },
+        {
+          "label": "Harvest",
+          "detail": "Less fertilizer usually means a smaller crop months later."
+        },
+        {
+          "label": "Food and feed",
+          "detail": "A smaller crop means less grain, costlier feed and higher prices."
+        }
+      ],
+      "indicators": [
+        {
+          "id": "fertilizer-imports",
+          "value": "Most supply from 2 countries",
+          "status": "low",
+          "note": "Few suppliers means little room to switch"
+        },
+        {
+          "id": "fertilizer-stocks",
+          "value": "4 weeks of need",
+          "status": "thinning",
+          "note": "Lower than usual for the time of year"
+        },
+        {
+          "id": "fertilizer-price",
+          "value": "Up 18% in 3 months",
+          "status": "thinning",
+          "note": "Rising, not yet extreme"
+        },
+        {
+          "id": "export-restrictions",
+          "value": "1 new measure announced",
+          "status": "thinning",
+          "note": "An early sign of pressure"
+        },
+        {
+          "id": "farm-finances",
+          "value": "Mixed",
+          "status": "holding",
+          "note": "Many farms can pay more; some cannot"
+        },
+        {
+          "id": "usable-reserve",
+          "value": "Not measured yet",
+          "status": "unknown",
+          "note": "Nobody tracks how much dealer stock is already sold"
+        }
+      ],
+      "reserve": {
+        "name": "Fertilizer already at dealers and on farms",
+        "unit": "weeks of seeding-season need",
+        "nominalSteps": 4,
+        "accessibleSteps": 2.5,
+        "whyDifferent": "Part of the stock is already sold to other buyers or sits in the wrong region."
+      },
+      "warningLead": 4,
+      "warningText": "Trade measures and shipping problems are usually visible a few weeks before stocks run short.",
+      "horizon": 20,
+      "severity": [
+        {
+          "id": "mild",
+          "label": "Reduced",
+          "lossPct": 30,
+          "plain": "about a third of supply is lost"
+        },
+        {
+          "id": "moderate",
+          "label": "Halved",
+          "lossPct": 50,
+          "plain": "half of supply is lost"
+        },
+        {
+          "id": "severe",
+          "label": "Mostly cut",
+          "lossPct": 70,
+          "plain": "most supply is lost"
+        }
+      ],
+      "durations": [
+        {
+          "steps": 4,
+          "label": "4 weeks"
+        },
+        {
+          "steps": 8,
+          "label": "8 weeks"
+        },
+        {
+          "steps": 12,
+          "label": "12 weeks"
+        }
+      ],
+      "defaults": {
+        "severity": "moderate",
+        "duration": 8,
+        "response": "other-suppliers"
+      },
+      "responses": [
+        {
+          "id": "share-stocks",
+          "label": "Share stocks between regions",
+          "plain": "Move fertilizer from regions with extra to regions that are short. Fast, but there is not much to move.",
+          "capacityPct": 15,
+          "lead": 1,
+          "authority": "Dealers and farm organisations"
+        },
+        {
+          "id": "other-suppliers",
+          "label": "Order from other suppliers",
+          "plain": "Buy from countries not affected. Covers more, but ships take weeks to arrive.",
+          "capacityPct": 35,
+          "lead": 5,
+          "authority": "Fertilizer importers; government can help with financing or guarantees"
+        }
+      ],
+      "economics": {
+        "valuePerStep": 120,
+        "lossMultiplier": 2.5,
+        "premiumEarly": 0.08,
+        "premiumLate": 0.3,
+        "readiness": 25
+      },
+      "cascade": [
+        {
+          "label": "Dealers limit sales",
+          "detail": "Dealers serve regular customers first and limit how much each can buy.",
+          "trigger": "shockStart",
+          "evidence": "plausible"
+        },
+        {
+          "label": "Prices climb",
+          "detail": "Farms that did not buy ahead pay more, or wait.",
+          "trigger": "reserveHalf",
+          "evidence": "documented"
+        },
+        {
+          "label": "Stocks run out",
+          "detail": "Some farms cannot get fertilizer at any price.",
+          "trigger": "reserveEmpty",
+          "evidence": "plausible"
+        },
+        {
+          "label": "Farms use less or switch crops",
+          "detail": "Fields are seeded with less fertilizer, or with crops that need less.",
+          "trigger": "unmet:2",
+          "evidence": "documented"
+        },
+        {
+          "label": "A smaller harvest, months later",
+          "detail": "Less grain, costlier animal feed and upward pressure on food prices.",
+          "trigger": "unmet:4",
+          "evidence": "plausible"
+        }
+      ],
+      "longTerm": [
+        {
+          "label": "More suppliers that do not share a weak point",
+          "detail": "Contracts with suppliers in different countries, using different ports.",
+          "tradeoff": "Usually costs more than the cheapest single supplier."
+        },
+        {
+          "label": "Larger stocks held in Canada",
+          "detail": "Keep more fertilizer in the country ahead of seeding.",
+          "tradeoff": "Storage and financing costs every year."
+        },
+        {
+          "label": "Farming that needs less fertilizer",
+          "detail": "Precision application, crop rotations and healthier soils.",
+          "tradeoff": "Slow to build; needs advice and investment on each farm."
+        }
+      ]
+    },
+    {
+      "id": "cold-chain",
+      "title": "A long power outage hits cold storage",
+      "option": "A long power outage",
+      "optionHint": "An ice storm cuts power to refrigerated warehouses",
+      "food": "Fresh and chilled food",
+      "foodInSentence": "fresh and chilled food",
+      "place": "a large urban region",
+      "event": "an ice storm cuts power to refrigerated warehouses",
+      "step": "day",
+      "protectedNeed": "Fresh and chilled food keeps reaching grocery stores",
+      "needShort": "fresh food deliveries",
+      "unmetPhrase": "of normal fresh food deliveries that do not arrive",
+      "chain": [
+        {
+          "label": "Farms and imports",
+          "detail": "Milk, meat, fruit and vegetables arrive from farms and across the border."
+        },
+        {
+          "label": "Processing",
+          "detail": "Dairies, packers and processors prepare food that must stay cold."
+        },
+        {
+          "label": "Refrigerated warehouses",
+          "detail": "A few large distribution centres supply hundreds of stores.",
+          "entry": true
+        },
+        {
+          "label": "Stores",
+          "detail": "Stores hold only a few days of fresh food."
+        },
+        {
+          "label": "Households",
+          "detail": "Most households keep little fresh food at home."
+        }
+      ],
+      "indicators": [
+        {
+          "id": "extreme-weather",
+          "value": "Ice storm warning",
+          "status": "low",
+          "note": "Forecast for the next 48 hours"
+        },
+        {
+          "id": "backup-power",
+          "value": "Not measured yet",
+          "status": "unknown",
+          "note": "Held by operators; no public figure"
+        },
+        {
+          "id": "store-stock",
+          "value": "Not measured yet",
+          "status": "unknown",
+          "note": "Held by retailers; no public figure"
+        },
+        {
+          "id": "cold-transport",
+          "value": "Few trucks free",
+          "status": "thinning",
+          "note": "Other regions are booking the same trucks"
+        },
+        {
+          "id": "processing-concentration",
+          "value": "3 centres supply most stores",
+          "status": "low",
+          "note": "Losing one affects many stores"
+        },
+        {
+          "id": "household-food-insecurity",
+          "value": "About 1 in 4 people",
+          "status": "low",
+          "note": "Many households have no room to stock up"
+        }
+      ],
+      "reserve": {
+        "name": "Fresh food already in stores, plus backup power",
+        "unit": "days of normal deliveries",
+        "nominalSteps": 4,
+        "accessibleSteps": 2,
+        "whyDifferent": "Backup generators need fuel deliveries, and food in one store does not help a neighbourhood across the city."
+      },
+      "warningLead": 2,
+      "warningText": "Weather forecasts usually give about two days of warning before an ice storm.",
+      "horizon": 16,
+      "severity": [
+        {
+          "id": "mild",
+          "label": "One centre",
+          "lossPct": 40,
+          "plain": "one distribution centre is out"
+        },
+        {
+          "id": "moderate",
+          "label": "Two centres",
+          "lossPct": 60,
+          "plain": "two distribution centres are out"
+        },
+        {
+          "id": "severe",
+          "label": "Region-wide",
+          "lossPct": 85,
+          "plain": "power is out across the region"
+        }
+      ],
+      "durations": [
+        {
+          "steps": 3,
+          "label": "3 days"
+        },
+        {
+          "steps": 6,
+          "label": "6 days"
+        },
+        {
+          "steps": 10,
+          "label": "10 days"
+        }
+      ],
+      "defaults": {
+        "severity": "moderate",
+        "duration": 6,
+        "response": "reroute"
+      },
+      "responses": [
+        {
+          "id": "reroute",
+          "label": "Reserve refrigerated trucks and supply from other centres",
+          "plain": "Book trucks before others do, and send food from centres outside the storm area.",
+          "capacityPct": 40,
+          "lead": 2,
+          "authority": "Retailers and distributors"
+        },
+        {
+          "id": "generators",
+          "label": "Bring in generators and fuel",
+          "plain": "Keep the affected centres running on temporary power. Restores more, but takes longer to set up.",
+          "capacityPct": 60,
+          "lead": 3,
+          "authority": "Warehouse operators, utilities and emergency management"
+        }
+      ],
+      "economics": {
+        "valuePerStep": 25,
+        "lossMultiplier": 3,
+        "premiumEarly": 0.1,
+        "premiumLate": 0.5,
+        "readiness": 5
+      },
+      "cascade": [
+        {
+          "label": "Warehouses switch to backup power",
+          "detail": "Deliveries slow down as centres run at reduced capacity.",
+          "trigger": "shockStart",
+          "evidence": "documented"
+        },
+        {
+          "label": "First gaps on shelves",
+          "detail": "Stores run low on milk, meat and produce.",
+          "trigger": "reserveHalf",
+          "evidence": "documented"
+        },
+        {
+          "label": "Chilled stock spoils",
+          "detail": "Food that cannot be kept cold is thrown away.",
+          "trigger": "reserveEmpty",
+          "evidence": "documented"
+        },
+        {
+          "label": "Those with least room to cope go without first",
+          "detail": "Households without a car, savings or a nearby alternative are hit earliest.",
+          "trigger": "unmet:2",
+          "evidence": "plausible"
+        },
+        {
+          "label": "Pressure moves to community food programs",
+          "detail": "Food banks see more demand while their own supply is also disrupted.",
+          "trigger": "unmet:4",
+          "evidence": "plausible"
+        }
+      ],
+      "longTerm": [
+        {
+          "label": "Backup power with secured fuel",
+          "detail": "Generators sized for several days, with fuel supply agreed in advance.",
+          "tradeoff": "Equipment sits unused most years."
+        },
+        {
+          "label": "Agreements to share trucks and warehouse space",
+          "detail": "Competitors agree beforehand how to help each other in an emergency.",
+          "tradeoff": "Needs trust, and rules so it is not misused."
+        },
+        {
+          "label": "Support for households most at risk",
+          "detail": "Plans to reach people who cannot travel or stock up.",
+          "tradeoff": "Needs funding and good local knowledge."
+        }
+      ]
+    },
+    {
+      "id": "drought",
+      "title": "A severe drought cuts feed for cattle",
+      "option": "A severe drought",
+      "optionHint": "Hay and feed crops fail across the Prairies",
+      "food": "Beef cattle",
+      "foodInSentence": "beef cattle",
+      "place": "the Prairies",
+      "event": "a severe drought cuts hay and feed crops",
+      "step": "week",
+      "protectedNeed": "Cattle herds have enough feed to get through the winter",
+      "needShort": "feed supply",
+      "unmetPhrase": "of normal feed that herds do not get",
+      "chain": [
+        {
+          "label": "Rain and soil moisture",
+          "detail": "Pasture and hay depend on spring and summer moisture.",
+          "entry": true
+        },
+        {
+          "label": "Hay and feed crops",
+          "detail": "Farms grow or buy feed to carry herds through winter."
+        },
+        {
+          "label": "Cattle herds",
+          "detail": "A breeding herd takes years to build and can be sold in weeks."
+        },
+        {
+          "label": "Processing",
+          "detail": "A few large plants process most Canadian beef."
+        },
+        {
+          "label": "Stores and households",
+          "detail": "Beef supply and prices respond over months and years."
+        }
+      ],
+      "indicators": [
+        {
+          "id": "drought-extent",
+          "value": "62% of farmland",
+          "status": "low",
+          "note": "Well above a normal summer"
+        },
+        {
+          "id": "soil-moisture",
+          "value": "55% of normal",
+          "status": "low",
+          "note": "Little reserve left in the soil"
+        },
+        {
+          "id": "yield-outlook",
+          "value": "70% of average",
+          "status": "thinning",
+          "note": "Hay and feed-grain outlook"
+        },
+        {
+          "id": "feed-stocks",
+          "value": "Not measured yet",
+          "status": "unknown",
+          "note": "No regular count of feed held on farms"
+        },
+        {
+          "id": "farm-finances",
+          "value": "Mixed",
+          "status": "thinning",
+          "note": "A second dry year in some areas"
+        },
+        {
+          "id": "food-prices",
+          "value": "Beef up 6% in a year",
+          "status": "thinning",
+          "note": "Already rising before the drought"
+        }
+      ],
+      "reserve": {
+        "name": "Hay and feed carried over from last year",
+        "unit": "weeks of normal feed",
+        "nominalSteps": 8,
+        "accessibleSteps": 5,
+        "whyDifferent": "Feed is bulky and costly to move, so surplus in one province does not easily reach herds in another."
+      },
+      "warningLead": 6,
+      "warningText": "A drought builds over weeks. Feed shortages can be seen coming well before winter.",
+      "horizon": 36,
+      "severity": [
+        {
+          "id": "mild",
+          "label": "Dry year",
+          "lossPct": 20,
+          "plain": "about a fifth of feed is lost"
+        },
+        {
+          "id": "moderate",
+          "label": "Severe",
+          "lossPct": 35,
+          "plain": "about a third of feed is lost"
+        },
+        {
+          "id": "severe",
+          "label": "Extreme",
+          "lossPct": 50,
+          "plain": "half of feed is lost"
+        }
+      ],
+      "durations": [
+        {
+          "steps": 12,
+          "label": "3 months"
+        },
+        {
+          "steps": 20,
+          "label": "5 months"
+        },
+        {
+          "steps": 26,
+          "label": "6 months"
+        }
+      ],
+      "defaults": {
+        "severity": "moderate",
+        "duration": 20,
+        "response": "bring-feed"
+      },
+      "responses": [
+        {
+          "id": "open-grazing",
+          "label": "Open extra land for grazing and haying",
+          "plain": "Allow herds onto land that is normally set aside. Quick, but covers only a small share.",
+          "capacityPct": 10,
+          "lead": 1,
+          "authority": "Provincial governments and land managers"
+        },
+        {
+          "id": "bring-feed",
+          "label": "Bring in feed from other regions",
+          "plain": "Help pay to move hay and feed grain from areas with surplus. Covers more, and takes a few weeks to organise.",
+          "capacityPct": 25,
+          "lead": 3,
+          "authority": "Federal and provincial governments with farm organisations"
+        }
+      ],
+      "economics": {
+        "valuePerStep": 30,
+        "lossMultiplier": 2.5,
+        "premiumEarly": 0.1,
+        "premiumLate": 0.4,
+        "readiness": 8
+      },
+      "cascade": [
+        {
+          "label": "Pasture and hay fall short",
+          "detail": "Herds start eating winter feed early.",
+          "trigger": "shockStart",
+          "evidence": "documented"
+        },
+        {
+          "label": "Feed prices climb",
+          "detail": "Farms compete for the hay that is left.",
+          "trigger": "reserveHalf",
+          "evidence": "documented"
+        },
+        {
+          "label": "Carry-over feed is gone",
+          "detail": "Farms without feed must buy at high prices or sell animals.",
+          "trigger": "reserveEmpty",
+          "evidence": "documented"
+        },
+        {
+          "label": "Breeding cattle are sold early",
+          "detail": "Many animals reach market at once, so cattle prices fall for farmers.",
+          "trigger": "unmet:3",
+          "evidence": "documented"
+        },
+        {
+          "label": "A smaller herd for years",
+          "detail": "Fewer breeding animals mean less beef and higher prices long after the rain returns.",
+          "trigger": "unmet:8",
+          "evidence": "plausible"
+        }
+      ],
+      "longTerm": [
+        {
+          "label": "Larger feed reserves on farms",
+          "detail": "Carry more hay from good years into bad ones.",
+          "tradeoff": "Storage losses and money tied up every year."
+        },
+        {
+          "label": "Water and pasture management",
+          "detail": "Dugouts, wells, rotational grazing and drought-tolerant forages.",
+          "tradeoff": "Up-front cost; benefits build slowly."
+        },
+        {
+          "label": "Support that arrives before herds are sold",
+          "detail": "Programs triggered by drought measures, not by losses already suffered.",
+          "tradeoff": "Sometimes money is paid and the drought turns out milder than feared."
+        }
+      ]
+    }
+  ]
+}
