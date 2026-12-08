@@ -19,6 +19,23 @@ full citation says otherwise. At present none does.
 | `indicators[].frequency` | How often the candidate source is updated |
 | `indicators[].availability` | `public`, `partial` or `gap` |
 
+| `indicators[].monitored` | `true` if a live feed in `monitoring.json` covers this indicator (checked by the tests) |
+
+## monitoring.json
+
+| Field | Meaning |
+|-------|---------|
+| `observatory.data` | Address of the Canada Food System Observatory's published indicator file, read live by the site |
+| `weatherAlerts.url` | Environment and Climate Change Canada weather-alert service, read live by the site |
+| `feeds.<id>` | One observed feed: `label` shown on the card, `indicator` (registry id it covers) and `source` (publisher and table) |
+| `scenarios.<storyline id>` | The four feeds shown for that scenario, in order |
+
+## monitoring-snapshot.json
+
+Fallback copy of the live readings, used only if the live file cannot be
+reached. Built by `python3 scripts/snapshot_monitoring.py` and refreshed by
+the publishing workflow once a day. Do not edit by hand.
+
 ## storylines.json
 
 `interests[]` drives the first question of the stress test. Each interest lists the
@@ -29,7 +46,7 @@ Each entry in `storylines[]`:
 | Field | Meaning | Unit |
 |-------|---------|------|
 | `id` | Short unique name | |
-| `food`, `foodInSentence`, `place`, `event` | Text used in the scenario sentence | |
+| `food`, `foodInSentence`, `place`, `event`, `shockLead` | Text used in the scenario sentence, e.g. `shockLead` "a rail stoppage means" | |
 | `step` | Length of one time step | `day` or `week` |
 | `unmetPhrase` | Completes the shortfall sentence, e.g. "of normal grain movement" | |
 | `protectedNeed` | The protected function the scenario is judged against | |

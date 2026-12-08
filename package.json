@@ -1,8 +1,8 @@
 {
   "name": "food-system-resilience-observatory",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "A guided food-system stress test: vulnerability indicators, buffer projections, cascading impacts and anticipatory action.",
+  "description": "A food-system stress test that builds its dashboard one panel at a time: vulnerability indicators, data, live monitoring, projections, cascades and anticipatory action.",
   "type": "module",
   "scripts": {
     "test": "node --test tests/model.test.mjs",

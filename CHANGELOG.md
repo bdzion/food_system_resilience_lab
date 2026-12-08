@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.0 — 2026-12-08
+
+- Redesigned the stress test as a dashboard that builds itself: a narration
+  column beside an empty board, four questions to set the scenario, then
+  eight steps that place panels one at a time, ending on the full dashboard
+- Added a Data assembly step and a Live monitoring step, so the build follows
+  the order of a full assessment: indicators, data, monitoring, projection,
+  cascades, stress test, resilience
+- Live monitoring reads observed data from the Canada Food System Observatory
+  and weather alerts from Environment and Climate Change Canada, with a dated
+  fallback copy refreshed daily
+- Each panel names the component of a full system it stands for
+- Indicator registry: two indicators added; monitored indicators marked
+- On narrow screens the explanation travels with the Continue button
+
 ## 0.2.0 — 2026-12-08
 
 - Revised all site text to use established food-system resilience terms

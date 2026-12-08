@@ -6,7 +6,7 @@ authors:
   - family-names: "Bodrud-Doza"
     given-names: "Md"
     affiliation: "Arrell Food Institute, University of Guelph"
-version: 0.2.0
+version: 0.3.0
 date-released: 2026-12-08
 repository-code: "https://github.com/bdzion/food_system_resilience_observatory"
 url: "https://bdzion.github.io/food_system_resilience_observatory/"

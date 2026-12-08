@@ -4,6 +4,21 @@ This note describes the calculation in `assets/js/model.js`. It is a teaching
 model. Its job is to make the logic of buffers and decision timing visible,
 not to produce estimates.
 
+## Live monitoring
+
+The Live monitoring panel does not use the model. It shows observed readings
+as published by the Canada Food System Observatory, which collects them from
+official sources and compares each with the same period in up to five past
+years. The panel shows the observatory's own sentence for each reading, its
+screening result and a trend line of recent values. Weather alerts are counted
+directly from Environment and Climate Change Canada when the page opens:
+alerts that have expired are excluded, and alerts of the same type issued at
+the same time in one province count once.
+
+If the live file cannot be reached within eight seconds, the panel uses
+`data/monitoring-snapshot.json` and says that it is showing the last saved
+readings, with their release date.
+
 ## Units and time
 
 - **Time step.** One day or one week, set per scenario (`step` in

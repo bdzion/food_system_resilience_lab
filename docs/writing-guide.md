@@ -4,6 +4,12 @@ The intended reader is a policy official who knows the food system but has no
 background in modelling or scenario analysis. Every page should be readable
 in one pass.
 
+## Pacing
+
+- One idea per click. A beat adds one panel, or one piece of a panel.
+- The narration explains what has just appeared, in two or three sentences.
+- Headings in the narration are the question the step answers.
+
 ## Sentences
 
 - One idea per sentence. Aim for 15 to 20 words on average.
@@ -38,7 +44,9 @@ new term there.
 ## Values
 
 - Every value is one of: **observed**, **modelled** or **illustrative**.
-- Illustrative values carry the "Illustrative values" tag wherever they appear.
+- Observed values (the Live monitoring panel) carry the "Observed" tag and
+  name their source. Illustrative values carry the "Illustrative values" tag.
+  Never mix the two in one panel without labelling each.
 - Round illustrative money to whole millions so it does not imply precision.
 - Never show a missing value as zero. Use "No data" or "Data gap".
 

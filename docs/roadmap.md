@@ -9,6 +9,8 @@ No dates are attached. Each stage depends on partner input.
 - [x] Transparent teaching model with automated checks
 - [x] Site vocabulary aligned with the food-system resilience literature
 - [x] Published on GitHub Pages
+- [x] Self-assembling dashboard: questions first, then one panel at a time
+- [x] Live monitoring from official sources for each scenario
 - [ ] Review of wording and scenarios with partners
 - [ ] French version
 - [ ] Independent accessibility review
