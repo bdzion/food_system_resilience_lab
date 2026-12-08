@@ -4,31 +4,36 @@ No dates are attached. Each stage depends on partner input.
 
 ## Stage 1 — Prototype (this repository)
 
-- [x] Guided tour with four scenarios
-- [x] Working indicator list
+- [x] Guided stress test with four scenarios
+- [x] Working indicator registry
 - [x] Transparent teaching model with automated checks
+- [x] Site vocabulary aligned with the food-system resilience literature
+- [x] Published on GitHub Pages
 - [ ] Review of wording and scenarios with partners
 - [ ] French version
 - [ ] Independent accessibility review
 
 ## Stage 2 — One real case
 
-- [ ] Choose one food, one region and one disruption with partners
-- [ ] Replace every example value with a sourced one
+- [ ] Choose one commodity, one region and one shock with partners
+- [ ] Replace every illustrative value with a sourced one
+- [ ] Draw on data already ingested by the Canada Food System Observatory
 - [ ] Record source, date and quality for each value
 - [ ] Agree the response options and who would authorise each
 
 ## Stage 3 — Replay
 
-- [ ] Reconstruct one or two past events using information available at the time
+- [ ] Reconstruct one or two past events using information available at the time,
+      building on the replay method of the Global Food System Observatory
 - [ ] Compare the model's sequence and timing with the record
 - [ ] Publish what matched and what did not
 
 ## Stage 4 — Extend
 
-- [ ] More foods, regions and disruptions
+- [ ] More commodities, regions and shocks
 - [ ] Indicator-specific forecasting models, tested against simple baselines
 - [ ] Evidence-based links between indicators
+- [ ] Compound shocks (two or more at once)
 - [ ] Decision exercises with the people who would act
 
 ## Open questions for partners

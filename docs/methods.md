@@ -1,91 +1,95 @@
 # Methods
 
 This note describes the calculation in `assets/js/model.js`. It is a teaching
-model. Its job is to make the logic of cushions and timing visible, not to
-produce estimates.
+model. Its job is to make the logic of buffers and decision timing visible,
+not to produce estimates.
 
 ## Units and time
 
 - **Time step.** One day or one week, set per scenario (`step` in
-  `data/storylines.json`). Step 0 is the day (or week) a warning arrives.
-- **Quantity.** Normal need is 100 units per step, so one unit is 1% of one
-  step's normal need. Results are reported as "days' worth" or "weeks' worth"
-  of normal need (units ÷ 100).
+  `data/storylines.json`). Step 0 is the day (or week) the first warning
+  arrives.
+- **Quantity.** Normal supply is 100 units per step, so one unit is 1% of one
+  step's normal supply. Results are reported as "days' worth" or "weeks'
+  worth" of normal supply (units ÷ 100).
 - **Money.** Millions of dollars. Illustrative in this prototype.
 - **Space.** None. The model has no geography and no coordinate system.
 
-## The balance
+## The supply balance
 
 For each step *t*:
 
 ```
-lost(t)      = need × loss%            during the disruption, otherwise 0
-replaced(t)  = min(lost, need × response capacity%)   once the response has arrived
-fromReserve  = min(lost − replaced, reserve)
-unmet(t)     = lost − replaced − fromReserve
-reserve(t+1) = reserve(t) − fromReserve
+lost(t)      = supply × loss%             during the shock, otherwise 0
+replaced(t)  = min(lost, supply × response capacity%)   once the response has arrived
+fromBuffer   = min(lost − replaced, buffer)
+shortfall(t) = lost − replaced − fromBuffer
+buffer(t+1)  = buffer(t) − fromBuffer
 ```
 
-The response arrives `lead` steps after the decision. The reserve is the
-*usable* cushion, not the amount on paper. It is not refilled within the
+The response arrives `lead` steps after the decision. The buffer is the
+*accessible* buffer, not the reported total. It is not replenished within the
 scenario.
 
-The order (response first, then reserve) follows the worked example in the
-project's review manuscript, and the tests reproduce that example exactly:
-unmet need of 60, 20 and 0 units for reserve only, late sourcing and early
+The order (response first, then buffer) follows the worked example in the
+project's review manuscript. The tests reproduce that example exactly:
+shortfalls of 60, 20 and 0 units for buffer only, late sourcing and early
 sourcing.
 
 ## Costs
 
 | Item | Calculation |
 |------|-------------|
-| Loss from unmet need | unmet units × unit value × loss multiplier |
+| Shortfall loss | shortfall units × unit value × loss multiplier |
 | Replacement supply | replaced units × unit value × (1 + premium) |
-| Being ready | fixed amount, paid only if the decision comes before the disruption starts |
+| Readiness cost | fixed amount, paid only if the decision comes before the shock begins |
 
-The premium is lower when supply is arranged before the disruption is public
+The premium is lower when supply is arranged before the shock is public
 (`premiumEarly`) than after (`premiumLate`).
 
-**Who pays** (an assumption, stated on the page): households and food users
-carry losses from unmet need; buyers and industry pay for replacement supply;
-the public purse pays to be ready.
+**Cost allocation** (an assumption, stated on the page): households and food
+users bear shortfall losses; buyers and industry pay for replacement supply;
+the public sector pays readiness costs.
 
-## Decision timing
+## Decision window
 
-`sweepDecisionStep()` runs the same response on every possible decision date.
+`sweepDecisionStep()` runs the same response at every possible decision date.
 From this the site reports:
 
-- the **last date that still gives the best result** for that response;
-- the **first date on which the response no longer changes anything**;
-- the **date with the lowest total cost**, which is not always the earliest.
+- the **close of the full-benefit window**: the last date that still gives the
+  smallest shortfall;
+- the **close of the decision window**: the first date on which the response
+  no longer reduces the shortfall;
+- the **lowest-cost decision date**, which is not always the earliest.
 
-## Acting under uncertainty
+## Anticipatory action under uncertainty
 
-If the disruption has probability *p*:
+If the shock occurs with probability *p*:
 
 ```
-expected cost of preparing now = p × (cost if it happens, having prepared) + (1 − p) × readiness cost
-expected cost of waiting       = p × (cost if it happens, deciding on the day it starts)
+expected cost of acting now = p × (cost if it occurs, having acted) + (1 − p) × readiness cost
+expected cost of waiting    = p × (cost if it occurs, deciding when it begins)
 ```
 
-Preparing is the cheaper choice only above a break-even probability. With some
-parameters there is no such probability, and the site says so.
+Acting now is the lower-cost choice only above a break-even probability. With
+some parameters there is no such probability, and the site says so.
 
-## Knock-on effects
+## Cascading impacts
 
-Each scenario lists five effects. Their timing is taken from the no-action
-run using simple triggers: the start of the disruption, the reserve half
-used, the reserve empty, and the n-th step with unmet need. Each link carries
-an evidence label (seen in past events; likely but less documented; expert
-judgement). These labels are editorial judgements at this stage.
+Each scenario lists five stages. Their timing is taken from the no-action run
+using simple triggers: the start of the shock, the buffer half drawn down, the
+buffer exhausted, and the n-th step with a shortfall. Each stage carries a
+confidence label (documented in past events; plausible, limited evidence;
+analytical judgement). These labels are editorial judgements at this stage.
 
 ## What the model leaves out
 
 - Prices and how they respond to scarcity
-- Changes in behaviour (stockpiling, switching, rationing)
+- Behavioural change (stockpiling, substitution, rationing)
 - Competition between buyers for the same replacement supply
-- More than one commodity, region or protected need
-- Spoilage, quality, and refilling of reserves
+- More than one commodity, region or protected function
+- Compound shocks (two or more shocks at once)
+- Spoilage, quality, and replenishment of buffers
 - Uncertainty in any parameter other than the two the reader can vary
 
 ## What would be needed before real use
@@ -94,5 +98,5 @@ judgement). These labels are editorial judgements at this stage.
 2. Replay of at least one past event using only information available then.
 3. Comparison against a simpler rule of thumb. If the model does not do
    better, it should not be used.
-4. Review of the payer split and response options with the organisations that
-   would be involved.
+4. Review of the cost allocation and response options with the organisations
+   that would be involved.

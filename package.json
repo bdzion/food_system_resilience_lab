@@ -1,8 +1,8 @@
 {
   "name": "food-system-resilience-observatory",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "A guided, plain-language prototype for food-system vulnerability assessment and stress testing.",
+  "description": "A guided food-system stress test: vulnerability indicators, buffer projections, cascading impacts and anticipatory action.",
   "type": "module",
   "scripts": {
     "test": "node --test tests/model.test.mjs",
