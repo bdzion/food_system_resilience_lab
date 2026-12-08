@@ -46,9 +46,11 @@ function draw(reg) {
           h('td', {}, i.unit),
           h('td', {}, i.source),
           h('td', {}, i.frequency),
-          h('td', {}, h('span', { class: `tag avail-${i.availability}` }, reg.availabilityLabels[i.availability])))))))));
+          h('td', {}, i.monitored
+            ? h('span', { class: 'tag monitored' }, reg.availabilityLabels.monitored)
+            : h('span', { class: `tag avail-${i.availability}` }, reg.availabilityLabels[i.availability])))))))));
 
   const gaps = reg.indicators.filter((i) => i.availability === 'gap').length;
   root.replaceChildren(filters, explain, ...tables,
-    h('p', { class: 'meta' }, `${gaps} of the ${reg.indicators.length} indicators are not measured today. Many of them describe buffers and anticipatory capacity, which is where better information would help most.`));
+    h('p', { class: 'meta' }, `${reg.indicators.filter((i) => i.monitored).length} indicators are already monitored automatically from official sources. ${gaps} of the ${reg.indicators.length} are not measured today. Many of them describe buffers and anticipatory capacity, which is where better information would help most.`));
 }

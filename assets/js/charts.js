@@ -25,10 +25,13 @@ function el(name, attrs = {}, text) {
  * @param {{from:number, to:number, label:string}} [o.band]  Shock period
  * @param {Array<{x:number, label:string}>} [o.markers]      Vertical markers
  * @param {string} o.summary      Text alternative for screen readers
+ * @param {number} [o.width]      Drawing width in SVG units (default 720); smaller suits narrow panels
+ * @param {number} [o.height]     Drawing height in SVG units (default 320)
+ * @param {number} [o.rightMargin] Space for end labels (default 150)
  */
 export function lineChart(container, o) {
-  const W = 720, H = 320;
-  const m = { top: 52, right: 150, bottom: 46, left: 52 };
+  const W = o.width ?? 720, H = o.height ?? 320;
+  const m = { top: 52, right: o.rightMargin ?? 150, bottom: 46, left: 52 };
   const n = o.series[0].values.length;
   const yMax = Math.max(1, ...o.series.flatMap((s) => s.values)) * 1.08;
   const x = (i) => m.left + (i / (n - 1)) * (W - m.left - m.right);
@@ -44,7 +47,7 @@ export function lineChart(container, o) {
   if (o.band) {
     const x0 = x(Math.max(0, o.band.from)), x1 = x(Math.min(n - 1, o.band.to));
     svg.append(el('rect', { x: x0, y: m.top, width: Math.max(0, x1 - x0), height: H - m.top - m.bottom, class: 'chart-band' }));
-    svg.append(el('text', { x: x0 + 6, y: m.top + 16, class: 'chart-note' }, o.band.label));
+    svg.append(el('text', { x: x0 + 6, y: H - m.bottom - 8, class: 'chart-note' }, o.band.label));
   }
 
   // Horizontal grid and y labels (4 ticks)
@@ -110,7 +113,7 @@ export function lineChart(container, o) {
     });
     tip.hidden = false;
     const left = (x(i) / W) * box.width;
-    tip.style.left = `${Math.min(box.width - 190, Math.max(0, left + 12))}px`;
+    tip.style.left = `${Math.max(0, Math.min(box.width - 190, left + 12))}px`;
   };
   hit.addEventListener('pointermove', show);
   hit.addEventListener('pointerdown', show);
@@ -126,3 +129,28 @@ function niceStep(raw) {
 }
 function trim(v) { return (Math.round(v * 10) / 10).toString(); }
 function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+/**
+ * A small trend line with no axes, for monitoring cards. The text next to it
+ * carries the numbers; the line shows only the shape of the recent record.
+ *
+ * @param {number[]} values  Oldest first.
+ * @param {string} label     Text alternative, e.g. "Trend over the past 24 months".
+ */
+export function sparkline(values, label) {
+  const W = 160, H = 36, pad = 3;
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('class', 'spark');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', label);
+  if (!values || values.length < 2) return svg;
+  const lo = Math.min(...values), hi = Math.max(...values);
+  const span = hi - lo || 1;
+  const x = (i) => pad + (i / (values.length - 1)) * (W - 2 * pad);
+  const y = (v) => H - pad - ((v - lo) / span) * (H - 2 * pad);
+  const d = values.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+  svg.append(el('path', { d, fill: 'none', stroke: '#0b4f4b', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+  svg.append(el('circle', { cx: x(values.length - 1), cy: y(values[values.length - 1]), r: 3.5, fill: '#0b4f4b' }));
+  return svg;
+}
