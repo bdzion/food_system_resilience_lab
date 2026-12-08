@@ -1,7 +1,7 @@
 /**
  * indicators.js — the indicator list page.
  * Reads data/indicators.json and shows it as one table per group,
- * with buttons to filter by the question each indicator answers.
+ * with buttons to filter by the capacity or role each indicator describes.
  */
 
 import { h, loadJSON } from './util.js';
@@ -17,7 +17,7 @@ function draw(reg) {
   const roles = Object.entries(reg.roles);
   const shown = reg.indicators.filter((i) => active === 'all' || i.role === active);
 
-  const filters = h('div', { class: 'filters', role: 'group', 'aria-label': 'Show indicators about' },
+  const filters = h('div', { class: 'filters', role: 'group', 'aria-label': 'Filter indicators by role' },
     h('button', { 'aria-pressed': String(active === 'all'), onclick: () => { active = 'all'; draw(reg); } }, `All (${reg.indicators.length})`),
     ...roles.map(([id, r]) => h('button', {
       'aria-pressed': String(active === id),
@@ -25,8 +25,8 @@ function draw(reg) {
     }, `${r.label} (${reg.indicators.filter((i) => i.role === id).length})`)));
 
   const explain = active === 'all'
-    ? h('p', {}, 'Each indicator answers one of seven plain questions. Choose one to narrow the list.')
-    : h('p', {}, h('strong', {}, `${reg.roles[active].label}. `), reg.roles[active].plain, ` Researchers call this “${reg.roles[active].technical.toLowerCase()}”.`);
+    ? h('p', {}, 'Each indicator describes one of seven parts of vulnerability. Choose one to narrow the list.')
+    : h('p', {}, h('strong', {}, `${reg.roles[active].label}. `), reg.roles[active].description);
 
   const groups = reg.domains
     .map((d) => ({ ...d, items: shown.filter((i) => i.domain === d.id) }))
@@ -37,9 +37,9 @@ function draw(reg) {
     h('div', { class: 'table-wrap' },
       h('table', { class: 'readings registry' },
         h('thead', {}, h('tr', {},
-          h('th', { scope: 'col' }, 'Indicator'), h('th', { scope: 'col' }, 'Answers'),
-          h('th', { scope: 'col' }, 'Measured in'), h('th', { scope: 'col' }, 'Possible source'),
-          h('th', { scope: 'col' }, 'How often'), h('th', { scope: 'col' }, 'Available today?'))),
+          h('th', { scope: 'col' }, 'Indicator'), h('th', { scope: 'col' }, 'Role'),
+          h('th', { scope: 'col' }, 'Measured in'), h('th', { scope: 'col' }, 'Candidate source'),
+          h('th', { scope: 'col' }, 'Update frequency'), h('th', { scope: 'col' }, 'Availability'))),
         h('tbody', {}, ...d.items.map((i) => h('tr', {},
           h('th', { scope: 'row' }, i.name, h('span', { class: 'meta' }, i.question)),
           h('td', {}, reg.roles[i.role].label),
@@ -50,5 +50,5 @@ function draw(reg) {
 
   const gaps = reg.indicators.filter((i) => i.availability === 'gap').length;
   root.replaceChildren(filters, explain, ...tables,
-    h('p', { class: 'meta' }, `${gaps} of the ${reg.indicators.length} indicators are not measured today. Many of them describe cushions and readiness, which is where better information would help most.`));
+    h('p', { class: 'meta' }, `${gaps} of the ${reg.indicators.length} indicators are not measured today. Many of them describe buffers and anticipatory capacity, which is where better information would help most.`));
 }

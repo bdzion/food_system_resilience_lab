@@ -1,5 +1,5 @@
 {
-  "note": "Storylines for the guided tour. Every number in this file is an ILLUSTRATIVE example chosen to show how the method works. None is a measurement, an estimate or a forecast. Replace with sourced values before any real use (see data/README.md).",
+  "note": "Storylines for the guided stress test. Every number in this file is an ILLUSTRATIVE value chosen to show how the method works. None is a measurement, an estimate or a forecast. Replace with sourced values before any real use (see data/README.md).",
   "interests": [
     {
       "id": "prices",
@@ -38,7 +38,7 @@
     },
     {
       "id": "transport",
-      "label": "Moving and storing food",
+      "label": "Transport, storage and cold chain",
       "hint": "Rail, roads, ports, warehouses and cold storage",
       "storylines": [
         "grain-rail",
@@ -51,7 +51,7 @@
     },
     {
       "id": "access",
-      "label": "Food on the shelf and on the table",
+      "label": "Food access and affordability",
       "hint": "Whether households can find and afford food",
       "storylines": [
         "cold-chain",
@@ -75,7 +75,7 @@
       "step": "day",
       "protectedNeed": "Prairie grain keeps moving from farms to mills, feed users and ports",
       "needShort": "grain movement",
-      "unmetPhrase": "of normal grain movement that does not happen",
+      "unmetPhrase": "of normal grain movement",
       "chain": [
         {
           "label": "Farms",
@@ -152,19 +152,19 @@
           "id": "mild",
           "label": "Partial",
           "lossPct": 50,
-          "plain": "about half of grain trains stop"
+          "description": "about half of grain trains stop"
         },
         {
           "id": "moderate",
           "label": "Most trains",
           "lossPct": 80,
-          "plain": "most grain trains stop"
+          "description": "most grain trains stop"
         },
         {
           "id": "severe",
           "label": "Near total",
           "lossPct": 95,
-          "plain": "almost all grain trains stop"
+          "description": "almost all grain trains stop"
         }
       ],
       "durations": [
@@ -190,7 +190,7 @@
         {
           "id": "trucks",
           "label": "Move grain by truck and other routes",
-          "plain": "Hire trucks and use any rail lines still running. Quick to start, but it can carry only a small share.",
+          "description": "Hire trucks and use any rail lines still running. Quick to start, but it can carry only a small share.",
           "capacityPct": 15,
           "lead": 2,
           "authority": "Grain companies and shippers"
@@ -198,7 +198,7 @@
         {
           "id": "essential-service",
           "label": "Run a minimum rail service for food and feed",
-          "plain": "An arrangement, agreed ahead of time, that keeps a reduced number of grain trains running. Carries much more, but takes longer to put in place.",
+          "description": "An arrangement, agreed ahead of time, that keeps a reduced number of grain trains running. Carries much more, but takes longer to put in place.",
           "capacityPct": 45,
           "lead": 6,
           "authority": "Railways, unions and the federal government together"
@@ -219,25 +219,25 @@
           "evidence": "documented"
         },
         {
-          "label": "Elevators fill up",
+          "label": "Elevators reach capacity",
           "detail": "The fullest elevators stop buying. Farmers there cannot sell.",
           "trigger": "reserveHalf",
           "evidence": "documented"
         },
         {
-          "label": "No room left",
+          "label": "Storage buffer exhausted",
           "detail": "Deliveries stop across the region. Farm income is delayed.",
           "trigger": "reserveEmpty",
           "evidence": "documented"
         },
         {
-          "label": "Ships wait and mills run short",
+          "label": "Vessels idle; mills and feed users run short",
           "detail": "Vessels sit idle at port at a daily cost. Mills and feed users draw down their own stocks.",
           "trigger": "unmet:3",
           "evidence": "plausible"
         },
         {
-          "label": "Lost sales and higher costs",
+          "label": "Export sales lost; costs rise downstream",
           "detail": "Buyers abroad look elsewhere. Some costs reach flour, feed and meat prices.",
           "trigger": "unmet:8",
           "evidence": "judgement"
@@ -256,7 +256,7 @@
         },
         {
           "label": "A second route to market",
-          "detail": "Capacity through another port or corridor that does not share the same weak point.",
+          "detail": "Capacity through another port or corridor that does not share the same chokepoint.",
           "tradeoff": "Expensive, and only helps if it is truly independent."
         }
       ]
@@ -273,7 +273,7 @@
       "step": "week",
       "protectedNeed": "Fertilizer reaches farms in time for spring seeding",
       "needShort": "fertilizer deliveries",
-      "unmetPhrase": "of seeding-season fertilizer that farms cannot get",
+      "unmetPhrase": "of seeding-season fertilizer supply",
       "chain": [
         {
           "label": "Suppliers abroad",
@@ -350,19 +350,19 @@
           "id": "mild",
           "label": "Reduced",
           "lossPct": 30,
-          "plain": "about a third of supply is lost"
+          "description": "about a third of supply is lost"
         },
         {
           "id": "moderate",
           "label": "Halved",
           "lossPct": 50,
-          "plain": "half of supply is lost"
+          "description": "half of supply is lost"
         },
         {
           "id": "severe",
           "label": "Mostly cut",
           "lossPct": 70,
-          "plain": "most supply is lost"
+          "description": "most supply is lost"
         }
       ],
       "durations": [
@@ -388,7 +388,7 @@
         {
           "id": "share-stocks",
           "label": "Share stocks between regions",
-          "plain": "Move fertilizer from regions with extra to regions that are short. Fast, but there is not much to move.",
+          "description": "Move fertilizer from regions with extra to regions that are short. Fast, but there is not much to move.",
           "capacityPct": 15,
           "lead": 1,
           "authority": "Dealers and farm organisations"
@@ -396,7 +396,7 @@
         {
           "id": "other-suppliers",
           "label": "Order from other suppliers",
-          "plain": "Buy from countries not affected. Covers more, but ships take weeks to arrive.",
+          "description": "Buy from countries not affected. Covers more, but ships take weeks to arrive.",
           "capacityPct": 35,
           "lead": 5,
           "authority": "Fertilizer importers; government can help with financing or guarantees"
@@ -423,7 +423,7 @@
           "evidence": "documented"
         },
         {
-          "label": "Stocks run out",
+          "label": "Dealer stocks exhausted",
           "detail": "Some farms cannot get fertilizer at any price.",
           "trigger": "reserveEmpty",
           "evidence": "plausible"
@@ -435,7 +435,7 @@
           "evidence": "documented"
         },
         {
-          "label": "A smaller harvest, months later",
+          "label": "Lower yields at harvest",
           "detail": "Less grain, costlier animal feed and upward pressure on food prices.",
           "trigger": "unmet:4",
           "evidence": "plausible"
@@ -443,7 +443,7 @@
       ],
       "longTerm": [
         {
-          "label": "More suppliers that do not share a weak point",
+          "label": "Suppliers that do not share a chokepoint",
           "detail": "Contracts with suppliers in different countries, using different ports.",
           "tradeoff": "Usually costs more than the cheapest single supplier."
         },
@@ -471,7 +471,7 @@
       "step": "day",
       "protectedNeed": "Fresh and chilled food keeps reaching grocery stores",
       "needShort": "fresh food deliveries",
-      "unmetPhrase": "of normal fresh food deliveries that do not arrive",
+      "unmetPhrase": "of normal fresh food deliveries",
       "chain": [
         {
           "label": "Farms and imports",
@@ -548,19 +548,19 @@
           "id": "mild",
           "label": "One centre",
           "lossPct": 40,
-          "plain": "one distribution centre is out"
+          "description": "one distribution centre is out"
         },
         {
           "id": "moderate",
           "label": "Two centres",
           "lossPct": 60,
-          "plain": "two distribution centres are out"
+          "description": "two distribution centres are out"
         },
         {
           "id": "severe",
           "label": "Region-wide",
           "lossPct": 85,
-          "plain": "power is out across the region"
+          "description": "power is out across the region"
         }
       ],
       "durations": [
@@ -586,7 +586,7 @@
         {
           "id": "reroute",
           "label": "Reserve refrigerated trucks and supply from other centres",
-          "plain": "Book trucks before others do, and send food from centres outside the storm area.",
+          "description": "Book trucks before others do, and send food from centres outside the storm area.",
           "capacityPct": 40,
           "lead": 2,
           "authority": "Retailers and distributors"
@@ -594,7 +594,7 @@
         {
           "id": "generators",
           "label": "Bring in generators and fuel",
-          "plain": "Keep the affected centres running on temporary power. Restores more, but takes longer to set up.",
+          "description": "Keep the affected centres running on temporary power. Restores more, but takes longer to set up.",
           "capacityPct": 60,
           "lead": 3,
           "authority": "Warehouse operators, utilities and emergency management"
@@ -615,7 +615,7 @@
           "evidence": "documented"
         },
         {
-          "label": "First gaps on shelves",
+          "label": "Shelf gaps appear",
           "detail": "Stores run low on milk, meat and produce.",
           "trigger": "reserveHalf",
           "evidence": "documented"
@@ -627,13 +627,13 @@
           "evidence": "documented"
         },
         {
-          "label": "Those with least room to cope go without first",
+          "label": "Vulnerable households lose access first",
           "detail": "Households without a car, savings or a nearby alternative are hit earliest.",
           "trigger": "unmet:2",
           "evidence": "plausible"
         },
         {
-          "label": "Pressure moves to community food programs",
+          "label": "Demand shifts to community food programs",
           "detail": "Food banks see more demand while their own supply is also disrupted.",
           "trigger": "unmet:4",
           "evidence": "plausible"
@@ -669,7 +669,7 @@
       "step": "week",
       "protectedNeed": "Cattle herds have enough feed to get through the winter",
       "needShort": "feed supply",
-      "unmetPhrase": "of normal feed that herds do not get",
+      "unmetPhrase": "of normal feed supply",
       "chain": [
         {
           "label": "Rain and soil moisture",
@@ -746,19 +746,19 @@
           "id": "mild",
           "label": "Dry year",
           "lossPct": 20,
-          "plain": "about a fifth of feed is lost"
+          "description": "about a fifth of feed is lost"
         },
         {
           "id": "moderate",
           "label": "Severe",
           "lossPct": 35,
-          "plain": "about a third of feed is lost"
+          "description": "about a third of feed is lost"
         },
         {
           "id": "severe",
           "label": "Extreme",
           "lossPct": 50,
-          "plain": "half of feed is lost"
+          "description": "half of feed is lost"
         }
       ],
       "durations": [
@@ -784,7 +784,7 @@
         {
           "id": "open-grazing",
           "label": "Open extra land for grazing and haying",
-          "plain": "Allow herds onto land that is normally set aside. Quick, but covers only a small share.",
+          "description": "Allow herds onto land that is normally set aside. Quick, but covers only a small share.",
           "capacityPct": 10,
           "lead": 1,
           "authority": "Provincial governments and land managers"
@@ -792,7 +792,7 @@
         {
           "id": "bring-feed",
           "label": "Bring in feed from other regions",
-          "plain": "Help pay to move hay and feed grain from areas with surplus. Covers more, and takes a few weeks to organise.",
+          "description": "Help pay to move hay and feed grain from areas with surplus. Covers more, and takes a few weeks to organise.",
           "capacityPct": 25,
           "lead": 3,
           "authority": "Federal and provincial governments with farm organisations"
@@ -819,19 +819,19 @@
           "evidence": "documented"
         },
         {
-          "label": "Carry-over feed is gone",
+          "label": "Carry-over feed exhausted",
           "detail": "Farms without feed must buy at high prices or sell animals.",
           "trigger": "reserveEmpty",
           "evidence": "documented"
         },
         {
-          "label": "Breeding cattle are sold early",
+          "label": "Breeding herd sold off early",
           "detail": "Many animals reach market at once, so cattle prices fall for farmers.",
           "trigger": "unmet:3",
           "evidence": "documented"
         },
         {
-          "label": "A smaller herd for years",
+          "label": "Herd contraction lasting years",
           "detail": "Fewer breeding animals mean less beef and higher prices long after the rain returns.",
           "trigger": "unmet:8",
           "evidence": "plausible"

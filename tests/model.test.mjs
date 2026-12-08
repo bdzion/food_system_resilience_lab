@@ -94,7 +94,7 @@ test('expected costs: preparing is only worth it above a break-even chance', () 
   assert.equal(expectedCosts(0.5, 30, 10, 5).breakEven, null); // early never cheaper
 });
 
-test('knock-on effects are timed from the no-action run', () => {
+test('cascade stages are timed from the no-action run', () => {
   const s = { ...worked, response: null };
   const stages = [
     { trigger: 'shockStart' }, { trigger: 'reserveHalf' }, { trigger: 'reserveEmpty' },

@@ -1,9 +1,9 @@
 /**
  * charts.js — one small, dependency-free line chart drawn as SVG.
  *
- * Used for "how much cushion is left over time". Kept deliberately plain:
+ * Used for buffer projections and cumulative shortfall. Kept deliberately simple:
  * one axis, at most two lines, each line named at its end, a shaded band for
- * the disruption, and a hover read-out. A table of the same numbers is
+ * the shock period, and a hover read-out. A table of the same numbers is
  * offered next to every chart by the page that calls this.
  */
 
@@ -21,8 +21,8 @@ function el(name, attrs = {}, text) {
  * @param {Object} o
  * @param {Array<{name:string, color:string, values:number[], dashed?:boolean}>} o.series
  * @param {string} o.stepName     "day" or "week"
- * @param {string} o.yLabel       Plain-language axis title
- * @param {{from:number, to:number, label:string}} [o.band]  Disruption period
+ * @param {string} o.yLabel       Axis title
+ * @param {{from:number, to:number, label:string}} [o.band]  Shock period
  * @param {Array<{x:number, label:string}>} [o.markers]      Vertical markers
  * @param {string} o.summary      Text alternative for screen readers
  */
@@ -40,7 +40,7 @@ export function lineChart(container, o) {
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': o.summary });
   wrap.append(svg);
 
-  // Disruption band
+  // Shock period band
   if (o.band) {
     const x0 = x(Math.max(0, o.band.from)), x1 = x(Math.min(n - 1, o.band.to));
     svg.append(el('rect', { x: x0, y: m.top, width: Math.max(0, x1 - x0), height: H - m.top - m.bottom, class: 'chart-band' }));

@@ -32,6 +32,7 @@ export async function loadJSON(path) {
 /** "$12 million" — illustrative money, rounded so it does not look precise. */
 export function money(millions) {
   const v = Math.abs(millions);
+  if (v < 0.05) return '$0';
   const shown = v >= 10 ? Math.round(v) : Math.round(v * 10) / 10;
   return `$${shown} million`;
 }

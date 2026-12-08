@@ -1,45 +1,38 @@
 {
-  "note": "Candidate indicators for a food-system vulnerability assessment. This is a working list, not a validated or complete one. Sources are candidates to be confirmed with each data holder.",
+  "note": "Candidate indicators for a food-system vulnerability assessment. A working registry drawn from published research, not a validated or complete list. Sources are candidates to be confirmed with each data holder.",
   "availabilityLabels": {
     "public": "Published regularly",
     "partial": "Partly available",
-    "gap": "Not measured yet"
+    "gap": "Data gap"
   },
   "roles": {
     "pressure": {
-      "label": "What could hit us",
-      "technical": "Hazard",
-      "plain": "Events or pressures that can disrupt the food system."
+      "label": "Shocks and stressors",
+      "description": "Events and pressures that can disrupt supply or raise costs."
     },
     "exposure": {
-      "label": "How exposed we are",
-      "technical": "Exposure and sensitivity",
-      "plain": "How much of the system is in the way of the pressure, and how badly it would be affected."
+      "label": "Exposure and sensitivity",
+      "description": "How much of the chain lies in the path of a shock, and how hard it would be hit."
     },
     "absorb": {
-      "label": "Cushions that buy time",
-      "technical": "Absorptive capacity",
-      "plain": "Stocks, savings and spare room that let the system keep going for a while without changing how it works."
+      "label": "Absorptive capacity",
+      "description": "Buffers that keep the system running for a while without changing how it works: stocks, spare room, savings."
     },
     "adapt": {
-      "label": "Ways to work around it",
-      "technical": "Adaptive capacity",
-      "plain": "Other suppliers, routes or products the system can switch to."
+      "label": "Adaptive capacity",
+      "description": "Options to switch when supply is cut: other suppliers, routes, products or methods."
     },
     "ready": {
-      "label": "Readiness to act early",
-      "technical": "Anticipatory capacity",
-      "plain": "Warnings, agreed plans, authority and money that allow action before the damage is done."
+      "label": "Anticipatory capacity",
+      "description": "Warnings, pre-agreed plans, decision authority and finance that allow action before losses mount."
     },
     "change": {
-      "label": "Long-term strength",
-      "technical": "Transformative capacity",
-      "plain": "Deeper changes that remove a weakness instead of coping with it each time."
+      "label": "Transformative capacity",
+      "description": "Longer-term changes that remove a vulnerability rather than cope with it each time."
     },
     "outcome": {
-      "label": "What we are protecting",
-      "technical": "Protected outcome",
-      "plain": "The results that matter to people: food that is available, affordable and nutritious."
+      "label": "Food security outcomes",
+      "description": "What the system must deliver for people: food that is available, accessible and affordable."
     }
   },
   "domains": [
@@ -170,7 +163,7 @@
     {
       "id": "farm-finances",
       "domain": "farm",
-      "name": "Farm financial cushion",
+      "name": "Farm financial reserves",
       "question": "Can farms pay for a bad season without going under?",
       "role": "absorb",
       "unit": "Debt and cash measures",
@@ -280,7 +273,7 @@
     {
       "id": "usable-reserve",
       "domain": "storage",
-      "name": "Reserve that can actually be used",
+      "name": "Accessible reserve",
       "question": "Of the stock that exists, how much can reach the people who need it, in time?",
       "role": "absorb",
       "unit": "Days of need",
@@ -379,7 +372,7 @@
     {
       "id": "alt-routes",
       "domain": "logistics",
-      "name": "Other ways to move it",
+      "name": "Alternative transport routes",
       "question": "Can trucks or another rail line or port carry part of the load?",
       "role": "adapt",
       "unit": "% of normal volume",
@@ -500,8 +493,8 @@
     {
       "id": "warning-lead",
       "domain": "readiness",
-      "name": "Warning time",
-      "question": "How far ahead do we usually see this kind of disruption coming?",
+      "name": "Warning lead time",
+      "question": "How far ahead is this kind of shock usually visible?",
       "role": "ready",
       "unit": "Days or weeks",
       "source": "Review of past events",
@@ -511,7 +504,7 @@
     {
       "id": "time-to-act",
       "domain": "readiness",
-      "name": "Time needed to act",
+      "name": "Response lead time",
       "question": "Once someone decides, how long before help actually arrives?",
       "role": "ready",
       "unit": "Days or weeks",
@@ -522,10 +515,10 @@
     {
       "id": "agreed-plans",
       "domain": "readiness",
-      "name": "Plans and money agreed in advance",
+      "name": "Pre-agreed plans and finance",
       "question": "Is there a plan that says who acts, on what signal, with what budget?",
       "role": "ready",
-      "unit": "Yes or no, by type of disruption",
+      "unit": "Yes or no, by type of shock",
       "source": "Review of emergency plans",
       "frequency": "Yearly",
       "availability": "gap"
@@ -533,8 +526,8 @@
     {
       "id": "unmet-need",
       "domain": "outcomes",
-      "name": "Need that went unmet",
-      "question": "In past disruptions, how much food or feed did not arrive?",
+      "name": "Past supply shortfalls",
+      "question": "In past shocks, how much food or feed failed to arrive?",
       "role": "outcome",
       "unit": "Tonnes; days of need",
       "source": "Reconstruction of past events",
@@ -555,8 +548,8 @@
     {
       "id": "resilience-investment",
       "domain": "outcomes",
-      "name": "Investment in long-term fixes",
-      "question": "Are weak points being fixed between crises?",
+      "name": "Investment in resilience",
+      "question": "Are vulnerabilities being reduced between crises?",
       "role": "change",
       "unit": "$ per year; projects completed",
       "source": "Budget and program records",

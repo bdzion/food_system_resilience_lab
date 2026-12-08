@@ -1,8 +1,8 @@
 /**
  * model.js — the stress-test arithmetic.
  *
- * A deliberately small stock-and-flow model. It follows ONE protected need
- * (for example "feed reaching Prairie cattle") through ONE disruption and
+ * A deliberately small stock-and-flow model. It follows ONE protected function
+ * (for example "feed reaching Prairie cattle") through ONE shock and
  * compares what happens with and without a response.
  *
  * Units and time
@@ -24,9 +24,9 @@
  * @typedef {Object} Scenario
  * @property {number} need          Normal need per step (units).
  * @property {number} horizon       Number of steps to simulate.
- * @property {number} shockStart    Step on which the disruption begins (0-based).
- * @property {number} duration      Number of steps the disruption lasts.
- * @property {number} lossPct       Share of normal supply lost during the disruption (0-100).
+ * @property {number} shockStart    Step on which the shock begins (0-based).
+ * @property {number} duration      Number of steps the shock lasts.
+ * @property {number} lossPct       Share of normal supply lost during the shock (0-100).
  * @property {number} reserve       Accessible reserve at step 0 (units).
  * @property {Response|null} response  The response being tested, or null for "no extra action".
  * @property {number|null} decisionStep  Step on which the response is approved.
@@ -48,7 +48,7 @@
  */
 export function simulate(s) {
   const need = s.need ?? 100;
-  const shockEnd = s.shockStart + s.duration; // first step after the disruption
+  const shockEnd = s.shockStart + s.duration; // first step after the shock
   let reserve = s.reserve;
   let totalUnmet = 0;
   let totalReplaced = 0;
@@ -104,9 +104,9 @@ export function simulate(s) {
  * @param {Object} econ       Cost assumptions.
  * @param {number} econ.valuePerStep   Value of one full step of normal need ($ million).
  * @param {number} econ.lossMultiplier Cost of one unmet unit, as a multiple of its normal value.
- * @param {number} econ.premiumEarly   Extra cost of replacement supply arranged BEFORE the disruption (fraction, e.g. 0.05).
- * @param {number} econ.premiumLate    Extra cost of replacement supply arranged once the disruption is public.
- * @param {number} econ.readiness      One-time cost of preparing ahead of a disruption ($ million).
+ * @param {number} econ.premiumEarly   Extra cost of replacement supply arranged BEFORE the shock (fraction, e.g. 0.05).
+ * @param {number} econ.premiumLate    Extra cost of replacement supply arranged once the shock is public.
+ * @param {number} econ.readiness      One-time cost of preparing ahead of a shock ($ million).
  * @returns {{loss:number, procurement:number, readiness:number, total:number, early:boolean}}
  */
 export function cost(run, s, econ) {
@@ -145,7 +145,7 @@ export function sweepDecisionStep(s, econ) {
   const baseline = { unmet: baseRun.totalUnmet, total: cost(baseRun, base, econ).total };
 
   const rows = [];
-  const lastStep = s.shockStart + s.duration; // deciding after the disruption ends cannot help
+  const lastStep = s.shockStart + s.duration; // deciding after the shock ends cannot help
   for (let d = 0; d <= lastStep; d++) {
     const sc = { ...s, decisionStep: d };
     const run = simulate(sc);
@@ -181,7 +181,7 @@ export function ledger(baselineCost, planCost) {
 /**
  * Should we prepare before we are sure? A simple expected-cost comparison.
  *
- * @param {number} p             Chance (0-1) that the disruption really happens.
+ * @param {number} p             Probability (0-1) that the shock occurs.
  * @param {number} costIfEarly   Total cost if we prepare now and it happens.
  * @param {number} costIfWait    Total cost if we wait until it is confirmed and it happens.
  * @param {number} readiness     Money spent on preparing, lost if it does not happen.
@@ -195,7 +195,7 @@ export function expectedCosts(p, costIfEarly, costIfWait, readiness) {
   return { early: round(early), wait: round(wait), breakEven: breakEven === null ? null : Math.min(1, breakEven) };
 }
 
-/** Find the step on which each knock-on effect begins, from a no-action run. */
+/** Find the step on which each cascade stage begins, from a no-action run. */
 export function cascadeTiming(run, s, stages) {
   let unmetCount = 0;
   const unmetStepAt = {}; // n-th step of unmet need -> t

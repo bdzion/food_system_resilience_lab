@@ -49,8 +49,8 @@ a:hover { text-decoration-thickness: 2px; }
 .lede { font-size: 1.15rem; }
 .big { font-family: var(--serif); font-size: 1.25rem; line-height: 1.4; }
 .meta { color: var(--muted); font-size: 0.9rem; }
-.plain-list { padding-left: 1.1rem; margin: 0 0 1rem; max-width: var(--measure); }
-.plain-list li { margin-bottom: 0.3rem; }
+.bullet-list { padding-left: 1.1rem; margin: 0 0 1rem; max-width: var(--measure); }
+.bullet-list li { margin-bottom: 0.3rem; }
 
 /* ---------- page frame ---------- */
 .skip { position: absolute; left: -999px; }
@@ -191,15 +191,15 @@ button.option:hover { border-color: var(--deep); background: #f7fbfa; }
 .deeper { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 0.6rem 1rem; }
 .deeper[open] summary { margin-bottom: 0.6rem; }
 
-/* ---------- step 3: the cushion ---------- */
-.cushion { max-width: 34rem; margin: 1rem 0; }
-.cushion-name { font-weight: 650; margin-bottom: 0.4rem; }
-.cushion-bar { height: 2.2rem; border: 2px solid var(--ink); border-radius: 4px; background: repeating-linear-gradient(135deg, #fff 0 6px, #dfe6e4 6px 12px); }
-.cushion-bar .usable { height: 100%; background: var(--plan); border-right: 2px solid var(--ink); }
-.cushion-key { display: flex; flex-wrap: wrap; gap: 0.3rem 2rem; margin: 0.6rem 0 0; }
-.cushion-key div { display: flex; gap: 0.5rem; }
-.cushion-key dt { color: var(--muted); }
-.cushion-key dd { margin: 0; font-weight: 650; }
+/* ---------- step 3: the buffer ---------- */
+.buffer { max-width: 34rem; margin: 1rem 0; }
+.buffer-name { font-weight: 650; margin-bottom: 0.4rem; }
+.buffer-bar { height: 2.2rem; border: 2px solid var(--ink); border-radius: 4px; background: repeating-linear-gradient(135deg, #fff 0 6px, #dfe6e4 6px 12px); }
+.buffer-bar .usable { height: 100%; background: var(--plan); border-right: 2px solid var(--ink); }
+.buffer-key { display: flex; flex-wrap: wrap; gap: 0.3rem 2rem; margin: 0.6rem 0 0; }
+.buffer-key div { display: flex; gap: 0.5rem; }
+.buffer-key dt { color: var(--muted); }
+.buffer-key dd { margin: 0; font-weight: 650; }
 .key { display: inline-block; width: 0.9em; height: 0.9em; margin-right: 0.35em; border: 1px solid var(--ink); vertical-align: -0.1em; }
 .key.usable { background: var(--plan); }
 .key.paper { background: repeating-linear-gradient(135deg, #fff 0 3px, #cfd8d6 3px 6px); }
@@ -209,12 +209,12 @@ button.option:hover { border-color: var(--deep); background: #f7fbfa; }
 .timeline li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.8rem; padding: 0.4rem 0 0.4rem 1rem; position: relative; }
 .timeline li::before { content: ""; position: absolute; left: -8px; top: 0.85rem; width: 13px; height: 13px; border-radius: 50%; background: var(--surface); border: 3px solid var(--deep); }
 
-/* ---------- step 5: knock-on effects ---------- */
-.knock { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; }
-.knock .when { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--none); margin: 0; }
-.knock h2 { font-size: 1.2rem; }
+/* ---------- step 5: cascading impacts ---------- */
+.cascade-stage { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; }
+.cascade-stage .when { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--none); margin: 0; }
+.cascade-stage h2 { font-size: 1.2rem; }
 
-/* ---------- step 6: controls and results ---------- */
+/* ---------- step 6: stress-test controls and results ---------- */
 .picker { border: 0; padding: 0; margin: 1.2rem 0; max-width: 46rem; }
 .picker legend, .picker > label:not(.pick), .select label, .deeper label { font-weight: 650; display: block; margin-bottom: 0.4rem; padding: 0; }
 .pick { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 0.8rem 1rem; margin-bottom: 0.5rem; cursor: pointer; }
@@ -288,7 +288,7 @@ dl.glossary dd { margin: 0.1rem 0 0; max-width: var(--measure); }
   .chain { grid-template-columns: 1fr; gap: 1.2rem; }
   .chain li + li::before { left: 1.4rem; top: -1.2rem; width: 0; height: 1.2rem; border-top: 0; border-left: 2px solid var(--muted); }
   .chain li + li::after { left: calc(1.4rem - 4px); top: -0.5rem; border: 5px solid transparent; border-top-color: var(--muted); }
-  .knock, .timeline li, .brief dl div { grid-template-columns: 1fr; gap: 0.1rem; }
+  .cascade-stage, .timeline li, .brief dl div { grid-template-columns: 1fr; gap: 0.1rem; }
   .bar-row { grid-template-columns: 1fr; gap: 0.1rem; }
   .readings th, .readings td { padding: 0.45rem 0.5rem; }
   .table-wrap { overflow-x: auto; }
@@ -298,4 +298,10 @@ dl.glossary dd { margin: 0.1rem 0 0; max-width: var(--measure); }
   .site-head, .site-foot, .rail, .controls, .proto, .beat:not(:has(.brief)) { display: none; }
   .sentence-band { position: static; }
   body { background: #fff; }
+}
+
+/* On short screens the scenario sentence scrolls away rather than covering content. */
+@media (max-height: 760px) {
+  .sentence-band { position: static; }
+  .rail { top: 1rem; }
 }
