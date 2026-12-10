@@ -51,16 +51,22 @@ back so the eye goes to the new one.
 |------|----------|---------------------------|----------------------------|
 | 1. System map | How does this food reach people? | The supply chain, where the shock enters, and the function to protect | Supply-chain map |
 | 2. Vulnerability indicators | Where is the chain vulnerable? | Indicators grouped by role: shocks, exposure, absorptive, adaptive and anticipatory capacity | Indicator registry |
-| 3. Data assembly | What data can evaluate them? | Candidate source, data availability, readings and status; the reported and accessible buffer | Data infrastructure |
-| 4. Live monitoring | What do official data show now? | Four observed feeds from official sources, each compared with past years | Automated monitoring |
-| 5. Buffer outlook | How long would the buffer last? | A projection of the accessible buffer under the shock | Predictive models |
+| 3. Data assembly | What data can evaluate them? | Candidate source, data availability, readings and status; then an Accessible buffer panel (reported against accessible) | Data infrastructure |
+| 4. Live monitoring | What do official data show now? | Four observed feeds from official sources, each compared with past years; then how much of the scenario they cover | Automated monitoring |
+| 5. Buffer outlook | How long would the buffer last? | A projection of the accessible buffer, with severity and duration the reader can change | Predictive models |
 | 6. Cascading impacts | How would failure spread? | Five stages, with timing and confidence labels | System interaction models |
 | 7. Stress test | Which response works, and when? | Response, decision date, shortfall, decision window, costs, who pays, uncertainty | Decision-support models |
-| 8. Building resilience | How can the vulnerability be reduced? | Longer-term options and their trade-offs | Resilience investment appraisal |
+| 8. Building resilience | How can the vulnerability be reduced? | Longer-term options and their trade-offs; then a one-page summary for decision-makers | Resilience investment appraisal |
+
+Every click adds something visible to the current step's own panel, and every
+panel is complete when it first appears. Changing the severity or duration in
+the Buffer outlook, or the response and decision date in the Stress test,
+updates the whole board. A reader can skip to the full dashboard at any point.
 
 At the end the reader sees the whole dashboard they assembled, with every
-panel labelled by the component it stands for. The stress-test controls keep
-working, and the dashboard can be printed.
+panel labelled by the component it stands for. It prints in landscape, with
+its colours, in about six pages: question and indicators; buffers and live
+monitoring; outlook and cascades; stress test; resilience and summary.
 
 ### Live monitoring
 

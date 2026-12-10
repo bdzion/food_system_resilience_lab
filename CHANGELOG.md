@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.1 — 2026-12-10
+
+- Every click now changes something visible in the current step's own panel:
+  - the buffer is split into an Accessible buffer panel (step 3) and a
+    Buffer outlook panel (step 5), so neither appears half-finished
+  - Live monitoring adds a coverage summary on its second click
+  - Building resilience ends with a Summary for decision-makers panel
+- Buffer outlook: severity and duration can be changed in the panel, and the
+  whole board follows
+- New elements are scrolled into view clear of the sticky question bar
+- "Skip to the full dashboard" link at every step
+- Printing: landscape pages, colours kept, controls left out, panels kept
+  whole, stress test starts on its own page
+
 ## 0.4.0 — 2026-12-10
 
 - The stress test now opens on the conceptual framework instead of an empty

@@ -38,18 +38,22 @@ let STEPS = [];
 const PANELS = [
   { id: 'map', title: 'System map', from: [0, 0], steps: [0],
     full: 'mapped supply chains with volumes, locations and the organisations involved.' },
-  { id: 'ind', title: 'Vulnerability indicators', from: [1, 0], steps: [1, 2, 3],
+  { id: 'ind', title: 'Vulnerability indicators', from: [1, 0], steps: [1, 2],
     full: 'a reviewed indicator registry, with data agreements for every indicator.' },
-  { id: 'buf', title: 'Buffer outlook', from: [2, 3], steps: [4],
-    full: 'tested projection models for each buffer, with uncertainty ranges.' },
+  { id: 'buf', title: 'Accessible buffer', from: [2, 3], steps: [2],
+    full: 'measured buffers for each commodity and region: how much exists, and how much can be reached in time.' },
   { id: 'mon', title: 'Live monitoring', from: [3, 0], steps: [3],
     full: 'automated feeds for every measurable indicator, with alerts when a reading leaves its usual range.' },
+  { id: 'out', title: 'Buffer outlook', from: [4, 0], steps: [4],
+    full: 'tested projection models for each buffer, with uncertainty ranges.' },
   { id: 'cas', title: 'Cascading impacts', from: [5, 0], steps: [5],
     full: 'evidence-based models of how failures spread between links, regions and commodities.' },
   { id: 'test', title: 'Stress test', from: [6, 0], steps: [6],
     full: 'agreed scenarios, sourced costs and exercises with the people who would decide.' },
   { id: 'res', title: 'Building resilience', from: [7, 0], steps: [7],
     full: 'costed investment options compared across many scenarios, including compound shocks.' },
+  { id: 'sum', title: 'Summary for decision-makers', from: [7, 1], steps: [7],
+    full: 'a briefing drawn from sourced data and reviewed before it is shared.' },
 ];
 
 const ROLE_ORDER = ['pressure', 'exposure', 'absorb', 'adapt', 'ready', 'change', 'outcome'];
@@ -176,21 +180,36 @@ function render({ focus = true } = {}) {
   }
 }
 
-/** Bring the newly added element into view, clear of the sticky sentence and any fixed control bar. */
+/** Position of an element on the page, ignoring any entrance animation. */
+function pageTop(el) {
+  let y = 0;
+  for (let n = el; n; n = n.offsetParent) y += n.offsetTop;
+  return y;
+}
+
+/**
+ * Bring what the last click added into view. If several panels changed, the
+ * last one on the board is the current step's own panel, so that one wins.
+ * Everything new in that panel is fitted between the sticky sentence and any
+ * fixed control bar; if it is too tall, its top is shown.
+ */
 function scrollToFresh() {
-  const el = root.querySelector('.board [data-fresh]');
-  if (!el) return;
+  const fresh = [...root.querySelectorAll('.board [data-fresh]')];
+  if (!fresh.length) return;
+  const panel = fresh[fresh.length - 1].closest('.panel');
+  const mine = panel ? fresh.filter((el) => el === panel || panel.contains(el)) : fresh;
+  const top = Math.min(...mine.map(pageTop));
+  const bottom = Math.max(...mine.map((el) => pageTop(el) + el.offsetHeight));
   const bar = root.querySelector('.narrator .controls');
   const barH = bar && getComputedStyle(bar).position === 'fixed' ? bar.offsetHeight : 0;
   const head = root.querySelector('.board-head');
   const headH = head && getComputedStyle(head).position === 'sticky' ? head.offsetHeight : 0;
-  const topSafe = headH + 12;
-  const bottomSafe = window.innerHeight - barH - 12;
-  const r = el.getBoundingClientRect();
-  if (r.top >= topSafe && r.bottom <= bottomSafe) return;
-  const room = bottomSafe - topSafe;
-  const offset = r.height >= room ? topSafe : topSafe + (room - r.height) / 2;
-  window.scrollTo({ top: window.scrollY + r.top - offset, behavior: prefersCalm() ? 'auto' : 'smooth' });
+  const topSafe = headH + 14;
+  const room = window.innerHeight - barH - 14 - topSafe;
+  const viewTop = window.scrollY + topSafe;
+  if (top >= viewTop && bottom <= viewTop + room) return;
+  const target = bottom - top >= room ? top - topSafe : top - topSafe - (room - (bottom - top)) / 2;
+  window.scrollTo({ top: Math.max(0, target), behavior: prefersCalm() ? 'auto' : 'smooth' });
 }
 
 /* ---------- the scenario sentence ---------- */
@@ -224,6 +243,9 @@ function board() {
   // Before the build: the whole framework, so the reader sees the path first.
   // During and after it: a compact strip that says which stage they are in.
   return h('section', { class: 'board', 'aria-label': 'Your dashboard' },
+    building ? h('div', { class: 'print-head' },
+      h('p', {}, h('strong', {}, 'Food System Resilience Lab: stress-test dashboard'), `, printed ${new Date().toLocaleDateString('en-CA', { dateStyle: 'long' })}`),
+      h('p', {}, 'Prototype for discussion. Values are illustrative, except Live monitoring, which shows observed official data.')) : null,
     // On the opening screen the sentence is still empty, so the framework stands alone.
     state.phase === 'intro' ? null : h('div', { class: 'board-head' }, sentence()),
     building
@@ -246,7 +268,7 @@ function shell(p) {
   return mark(el, ...p.from);
 }
 
-const FILL = { map: fillMap, ind: fillInd, buf: fillBuf, mon: fillMon, cas: fillCas, test: fillTest, res: fillRes };
+const FILL = { map: fillMap, ind: fillInd, buf: fillBuf, mon: fillMon, out: fillOut, cas: fillCas, test: fillTest, res: fillRes, sum: fillSum };
 
 function fillPanels({ keepControls = false } = {}) {
   for (const p of PANELS) {
@@ -289,6 +311,13 @@ function advance() {
   requestAnimationFrame(scrollToFresh);
 }
 
+function showFull() {
+  state.full = true;
+  state.fresh = null;
+  render();
+  window.scrollTo({ top: 0 });
+}
+
 function goStep(i) {
   state.full = false;
   state.step = i;
@@ -296,7 +325,9 @@ function goStep(i) {
   render();
   const p = PANELS.find((x) => x.from[0] === i) ?? PANELS.find((x) => x.steps.includes(i));
   const el = p && document.getElementById(`panel-${p.id}`);
-  if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: prefersCalm() ? 'auto' : 'smooth', block: 'start' }));
+  const head = root.querySelector('.board-head');
+  const headH = head && getComputedStyle(head).position === 'sticky' ? head.offsetHeight : 0;
+  if (el) requestAnimationFrame(() => window.scrollTo({ top: Math.max(0, pageTop(el) - headH - 14), behavior: prefersCalm() ? 'auto' : 'smooth' }));
 }
 
 function restart() {
@@ -410,7 +441,9 @@ function buildNarration() {
     : 'View the full dashboard';
 
   return h('aside', { class: 'narrator' },
-    h('div', { class: 'progress-row' }, progress,
+    h('div', { class: 'progress-row' }, progress),
+    h('div', { class: 'narrator-links' },
+      h('button', { class: 'linkish small', onclick: showFull }, 'Skip to the full dashboard'),
       h('button', { class: 'linkish small', onclick: restart }, 'Start again')),
     h('p', { class: 'stage-line' }, `Stage ${def.stage + 1} of ${FW.stages.length}: ${FW.stages[def.stage].name}`),
     h('p', { class: 'count' }, `Step ${state.step + 1} of ${STEPS.length}: ${def.nav}`),
@@ -436,7 +469,7 @@ function fullBar() {
   return h('div', { class: 'fullbar' },
     h('div', {},
       h('h1', { 'data-focus': '' }, 'Your stress-test dashboard'),
-      h('p', {}, 'You built this one panel at a time. Each panel stands for one component of a full assessment system, named at its foot. The stress-test controls still work.')),
+      h('p', {}, 'Every panel for this scenario, in the order of the framework. Each stands for one component of a full assessment system, named at its foot. The controls in the Buffer outlook and Stress test panels still work.')),
     h('div', { class: 'fullbar-actions' },
       h('button', { class: 'btn quiet', onclick: () => goStep(0) }, 'Replay the steps'),
       h('button', { class: 'btn quiet', onclick: () => window.print() }, 'Print'),
@@ -489,7 +522,7 @@ const NARRATION = {
       [h('h2', {}, 'What do live readings show?'),
         h('p', {}, 'Some indicators can already be monitored automatically. The new panel connects to official sources, including Statistics Canada, the Bank of Canada, the World Bank and Environment and Climate Change Canada.'),
         h('p', {}, 'These are real, observed values. Each is compared with the same period in past years.')],
-      [h('p', {}, 'In the indicators panel, the rows covered by live feeds are now marked as monitored.'),
+      [h('p', {}, 'How much of this scenario can be watched live? The panel now shows the coverage, and the indicators panel marks the rows the feeds cover.'),
         h('p', {}, 'The rest depend on data that no one collects regularly. Closing those gaps is the first job of a full system.')],
     ];
   },
@@ -498,8 +531,8 @@ const NARRATION = {
     return [
       [h('h2', {}, 'If the shock arrives, how long will the buffer last?'),
         h('p', {}, `The clock starts at the first warning. ${st.warningText}`),
-        h('p', {}, `Here the shock begins ${at(st.warningLead)} and lasts ${dur().label}. The buffer panel now projects the accessible buffer with no additional action.`)],
-      [h('p', {}, 'The panel also compares a milder and a more severe shock.'),
+        h('p', {}, `Here the shock begins ${at(st.warningLead)} and lasts ${dur().label}. The new panel projects the accessible buffer with no additional action.`)],
+      [h('p', {}, h('strong', {}, 'Try it. '), 'Change the severity or the duration in the panel, and watch how fast the buffer runs out. The question at the top, the cascade and the stress test follow your choice.'),
         h('p', { class: 'meta' }, 'A full system would give a range for each projection, and test past projections against what actually happened.')],
     ];
   },
@@ -531,7 +564,7 @@ const NARRATION = {
       [h('h2', {}, 'How could the system become more resilient?'),
         h('p', {}, 'Anticipatory action limits the damage from one shock. Transformative change reduces the vulnerability itself.'),
         h('p', {}, 'Each option in the last panel has a cost, often paid every year but needed only in a bad one.')],
-      [h('p', {}, h('strong', {}, 'The dashboard is complete. '), 'You built it one question at a time.'),
+      [h('p', {}, h('strong', {}, 'The dashboard is complete. '), 'A last panel sums up the scenario on one page, ready to print or share.'),
         h('p', {}, 'Each panel stands for one component of a full assessment system, named at its foot. ',
           h('a', { href: 'blueprint.html' }, 'The blueprint'), ' describes what each would become.')],
     ];
@@ -604,10 +637,9 @@ function fillInd(body) {
 }
 
 function fillBuf(body) {
-  const st = story();
-  const r = st.reserve;
+  const r = story().reserve;
   const pct = (r.accessibleSteps / r.nominalSteps) * 100;
-  const parts = [
+  put(body,
     h('h3', {}, r.name),
     h('div', { class: 'buffer-bar', role: 'img', 'aria-label': `Reported ${r.nominalSteps} ${r.unit}; accessible ${r.accessibleSteps}.` },
       h('div', { class: 'usable', style: `width:${pct}%` })),
@@ -615,38 +647,55 @@ function fillBuf(body) {
       h('div', {}, h('dt', {}, h('span', { class: 'key usable' }), 'Accessible'), h('dd', {}, `${r.accessibleSteps} ${r.unit}`)),
       h('div', {}, h('dt', {}, h('span', { class: 'key paper' }), 'Reported'), h('dd', {}, `${r.nominalSteps} ${r.unit}`))),
     h('p', { class: 'meta' }, h('strong', {}, 'Why the gap? '), r.whyDifferent),
+    h('span', { class: 'tag example' }, 'Illustrative values'));
+}
+
+function fillOut(body) {
+  const st = story();
+  const s = scenario(false);
+  const run = simulate(s);
+  const box = h('div', {});
+  lineChart(box, {
+    series: [{ name: 'Buffer left', color: COLOUR.none, values: run.steps.map((x) => x.reserve / 100) }],
+    stepName: st.step,
+    yLabel: `Accessible buffer remaining (${st.step}s of normal supply)`,
+    band: { from: s.shockStart, to: s.shockStart + s.duration, label: 'Shock period' },
+    markers: run.reserveEmptyStep !== null ? [{ x: run.reserveEmptyStep, label: 'Exhausted' }] : [],
+    summary: emptySentence(run, s),
+  });
+
+  const side = [
+    h('h3', {}, 'Projection with no additional action'),
+    h('p', { class: 'big' }, emptySentence(run, s)),
+    h('p', {}, unmetSentence(run)),
+    h('span', { class: 'tag example' }, 'Illustrative values'),
+    tableToggle([cap(st.step), 'Buffer left', 'Shortfall'],
+      run.steps.map((x) => [x.t, (x.reserve / 100).toFixed(1), (x.unmet / 100).toFixed(2)]),
+      `Buffer and shortfall in ${st.step}s of normal supply.`),
   ];
-  if (reached(4, 0)) {
-    const s = scenario(false);
-    const run = simulate(s);
-    const box = h('div', {});
-    lineChart(box, {
-      width: 500, rightMargin: 104,
-      series: [{ name: 'Buffer left', color: COLOUR.none, values: run.steps.map((x) => x.reserve / 100) }],
-      stepName: st.step,
-      yLabel: `Buffer remaining (${st.step}s of normal supply)`,
-      band: { from: s.shockStart, to: s.shockStart + s.duration, label: 'Shock period' },
-      markers: run.reserveEmptyStep !== null ? [{ x: run.reserveEmptyStep, label: 'Exhausted' }] : [],
-      summary: emptySentence(run, s),
-    });
-    parts.push(mark(h('div', { class: 'outlook' },
-      h('h3', {}, 'Projection with no additional action'),
-      h('span', { class: 'tag example' }, 'Illustrative values'),
-      box, h('p', {}, emptySentence(run, s)),
-      tableToggle([cap(st.step), 'Buffer left', 'Shortfall'],
-        run.steps.map((x) => [x.t, (x.reserve / 100).toFixed(1), (x.unmet / 100).toFixed(2)]),
-        `Buffer and shortfall in ${st.step}s of normal supply.`)), 4, 0));
-  }
+
   if (reached(4, 1)) {
-    const s = scenario(false);
-    parts.push(mark(h('div', {}, h('h3', {}, 'Under other severities'),
-      h('ul', { class: 'bullet-list compare-list' }, ...story().severity.filter((x) => x.id !== state.severity).map((x) => {
-        const r2 = simulate({ ...s, lossPct: x.lossPct });
-        return h('li', {}, h('strong', {}, `${x.label}: `),
-          r2.reserveEmptyStep !== null ? `exhausted ${at(r2.reserveEmptyStep)}.` : 'lasts through the shock.');
-      }))), 4, 1));
+    // Severity and duration are shared by the whole board: changing them here
+    // redraws the sentence, the cascade and the stress test too.
+    const pick = (name, label, options, current, onpick) => h('fieldset', { class: 'segments no-print' },
+      h('legend', {}, label),
+      h('div', { class: 'seg-row' }, ...options.map(([value, text]) => h('label', { class: 'seg' },
+        h('input', { type: 'radio', name, value, id: `${name}-${value}`, checked: value === current,
+          onchange: () => { onpick(value); render({ focus: false }); document.getElementById(`${name}-${value}`)?.focus({ preventScroll: true }); } }),
+        h('span', {}, text)))));
+    const compare = st.severity.map((x) => {
+      const r2 = simulate({ ...s, lossPct: x.lossPct });
+      const mine = x.id === state.severity;
+      return h('li', { class: mine ? 'selected' : '' }, h('strong', {}, `${x.label}${mine ? ' (selected)' : ''}: `),
+        r2.reserveEmptyStep !== null ? `buffer exhausted ${at(r2.reserveEmptyStep)}.` : 'buffer lasts through the shock.');
+    });
+    side.push(mark(h('div', { class: 'out-controls' },
+      pick('out-sev', 'Severity', st.severity.map((x) => [x.id, x.label]), state.severity, (v) => { state.severity = v; }),
+      pick('out-dur', 'Duration', st.durations.map((x) => [String(x.steps), x.label]), String(state.duration), (v) => { state.duration = Number(v); }),
+      h('h3', {}, `All severities, lasting ${dur().label}`),
+      h('ul', { class: 'bullet-list compare-list' }, ...compare)), 4, 1));
   }
-  put(body, ...parts);
+  put(body, h('div', { class: 'out-grid' }, h('div', { class: 'out-chart' }, box), h('div', { class: 'out-side' }, ...side)));
 }
 
 function fillMon(body) {
@@ -679,9 +728,24 @@ function fillMon(body) {
       h('p', { class: 'meta' }, 'Source: ', cfg.source));
   });
 
-  put(body, 
+  let coverage = null;
+  if (reached(3, 1)) {
+    const { covered } = scenarioFeeds();
+    const rows = story().indicators.map((i) => REG.indicators.find((r) => r.id === i.id));
+    const yes = rows.filter((r) => covered.has(r.id));
+    const no = rows.filter((r) => !covered.has(r.id));
+    coverage = mark(h('div', { class: 'coverage' },
+      h('h3', {}, `Live coverage: ${yes.length} of ${rows.length} indicators in this scenario`),
+      h('div', { class: 'coverage-bar', role: 'img', 'aria-label': `${yes.length} of ${rows.length} indicators monitored automatically` },
+        ...rows.map((r) => h('span', { class: covered.has(r.id) ? 'on' : 'off' }))),
+      h('p', {}, h('strong', {}, 'Monitored automatically: '), yes.map((r) => r.name).join(', ') || 'none', '.'),
+      h('p', {}, h('strong', {}, 'Not yet monitored: '), no.map((r) => r.name).join(', ') || 'none', '.')), 3, 1);
+  }
+
+  put(body,
     h('p', { class: 'mon-status' }, status),
     h('ul', { class: 'feeds' }, ...cards),
+    coverage,
     h('p', { class: 'meta' }, 'Each reading is compared with the same period in past years. ',
       h('a', { href: MON.config.observatory.site }, 'More indicators in the Canada Food System Observatory'), '.'));
 }
@@ -844,6 +908,39 @@ function uncertainty() {
       ? 'With these values, waiting is the lower-cost choice at any probability.'
       : `Acting now becomes the lower-cost choice above a probability of about ${Math.round(x.breakEven * 100)}%. If the shock does not occur, the ${money(cEarly.readiness)} readiness cost is not recovered.`),
   ];
+}
+
+function fillSum(body) {
+  const st = story();
+  const base = scenario(false), plan = scenario(true);
+  const rBase = simulate(base), rPlan = simulate(plan);
+  const cBase = cost(rBase, base, econ()), cPlan = cost(rPlan, plan, econ());
+  const sweep = sweepDecisionStep(plan, econ());
+  const windowText = sweep.lastFullStep === null ? 'this response does not reduce the shortfall at any decision date'
+    : sweep.lastFullStep === 0 ? `decide at the first warning (${onStep(0)}) for the full benefit`
+      : `decide by ${onStep(sweep.lastFullStep)} for the full benefit`;
+  const saved = cBase.total - cPlan.total;
+  const flagged = MON ? scenarioFeeds().feeds.filter((f) => MON.byId[f]?.flagged).map((f) => MON.config.feeds[f].label) : [];
+  const row = (term, ...text) => h('div', {}, h('dt', {}, term), h('dd', {}, ...text));
+  put(body,
+    h('dl', { class: 'summary' },
+      row('Stress-test question', sentenceText()),
+      row('Protected function', `${st.protectedNeed}.`),
+      row('Accessible buffer', `${st.reserve.accessibleSteps} ${st.reserve.unit}, out of ${st.reserve.nominalSteps} reported.`),
+      row('Live signals', flagged.length
+        ? `${flagged.length} of ${scenarioFeeds().feeds.length} monitored readings are outside their usual range: ${flagged.join(', ').toLowerCase()}.`
+        : 'No monitored reading is flagged as outside its usual range.', ' ', h('span', { class: 'tag observed' }, 'Observed')),
+      row('With no additional action', `${emptySentence(rBase, base)} ${unmetSentence(rBase)}`),
+      row('With your response', `${unmetSentence(rPlan)} Decision window: ${windowText}. `,
+        Math.abs(saved) < 0.5 ? 'Total cost about the same as no additional action.'
+          : saved > 0 ? `Total cost ${money(saved)} lower than no additional action.` : `Total cost ${money(-saved)} higher than no additional action.`),
+      row('Resilience options', `${st.longTerm.map((o) => o.label).join('; ')}.`)),
+    h('p', { class: 'meta' }, h('span', { class: 'tag example' }, 'Illustrative values'), ' Everything here is illustrative except the live signals.'));
+}
+
+function sentenceText() {
+  const st = story();
+  return `What happens to ${st.foodInSentence} in ${st.place} if ${st.shockLead} ${sev().description} for ${dur().label}, and we decide to ${lower(resp().label)} ${at(state.decision)}?`;
 }
 
 function fillRes(body) {

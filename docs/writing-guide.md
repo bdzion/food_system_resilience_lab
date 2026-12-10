@@ -6,7 +6,10 @@ in one pass.
 
 ## Pacing
 
-- One idea per click. A beat adds one panel, or one piece of a panel.
+- One idea per click. A beat adds one panel, or one piece of a panel, and
+  the change must be visible in the current step's own panel.
+- A panel is complete when it first appears; later steps add new panels
+  rather than finishing old ones.
 - The narration explains what has just appeared, in two or three sentences.
 - Headings in the narration are the question the step answers.
 
