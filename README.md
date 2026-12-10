@@ -20,15 +20,30 @@ instead of facing a wall of charts.
 
 A good speaker starts with an almost empty slide and adds one element at a
 time. The site works the same way. The page has two parts: a narration column
-that asks questions and explains, and a dashboard board that starts empty.
+that asks questions and explains, and a dashboard board.
+
+**The framework comes first.** Before any data, the board shows the path the
+stress test follows: shocks and stressors at the top, five stages, and the goal
+of resilient and equitable food systems at the bottom, with a loop for
+learning after every event.
+
+| Stage | Question | Steps |
+|-------|----------|-------|
+| 1. Understand vulnerability | Where is the food system vulnerable, and why? | System map; Vulnerability indicators |
+| 2. Monitor buffers | What do the data show, right now? | Data assembly; Live monitoring |
+| 3. Anticipate | Where are things heading, and what fails next? | Buffer outlook; Cascading impacts |
+| 4. Stress-test and decide | Which response works, and when must we act? | Stress test |
+| 5. Transform | How do we reduce the vulnerability itself? | Building resilience |
+
+Once the build starts, the framework shrinks to a strip at the top of the
+board that shows which stage the reader is in.
 
 **Four questions set the scenario.** What to explore (food prices, farm
 inputs, production, transport and storage, or food access), which shock to
 test, how severe it is, and how long it lasts. A sentence at the top of the
 board fills in as the reader answers.
 
-**Eight steps then build the dashboard**, in the order a full vulnerability
-assessment would be built. Each click adds one panel, or one piece of a
+**Eight steps then build the dashboard**, stage by stage. Each click adds one panel, or one piece of a
 panel, and the narration explains what has just appeared. Earlier panels step
 back so the eye goes to the new one.
 
@@ -104,6 +119,8 @@ assets/
   css/main.css             Shared stylesheet
   js/model.js              Stress-test calculations (no browser code)
   js/app.js                The stress-test dashboard: questions, narration, panels
+  js/framework.js          The framework overview and progress strip
+  js/blueprint.js          Draws the framework on the Blueprint page
   js/monitor.js            Live monitoring feeds, with a dated fallback
   js/charts.js             SVG line chart and trend lines
   js/indicators.js         Indicator registry page
@@ -111,6 +128,7 @@ assets/
 data/
   storylines.json          Scenarios: text, illustrative values, parameters
   indicators.json          Indicator registry
+  framework.json           The five-stage framework and the steps in each stage
   monitoring.json          Live feeds and which scenario shows which
   monitoring-snapshot.json Fallback copy of the live readings
   README.md                Data dictionary

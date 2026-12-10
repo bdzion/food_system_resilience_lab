@@ -1,0 +1,88 @@
+{
+  "note": "The conceptual framework shown before the stress test begins, and as a progress strip while it is built. The step ids must match the steps in assets/js/app.js (checked by the tests).",
+  "title": "The path this stress test follows",
+  "pressures": {
+    "label": "Shocks and stressors",
+    "text": "Climate extremes, animal and plant disease, market and trade disruptions, infrastructure failures, policy decisions"
+  },
+  "stages": [
+    {
+      "id": "assess",
+      "name": "Understand vulnerability",
+      "question": "Where is the food system vulnerable, and why?",
+      "covers": "Exposure, sensitivity, and the capacity to absorb and adapt",
+      "steps": [
+        {
+          "id": "map",
+          "name": "System map"
+        },
+        {
+          "id": "ind",
+          "name": "Vulnerability indicators"
+        }
+      ]
+    },
+    {
+      "id": "monitor",
+      "name": "Monitor buffers",
+      "question": "What do the data show, right now?",
+      "covers": "Data for each indicator, accessible buffers, live readings",
+      "steps": [
+        {
+          "id": "data",
+          "name": "Data assembly"
+        },
+        {
+          "id": "monitor",
+          "name": "Live monitoring"
+        }
+      ]
+    },
+    {
+      "id": "anticipate",
+      "name": "Anticipate",
+      "question": "Where are things heading, and what fails next?",
+      "covers": "Projections, interactions and cascading impacts",
+      "steps": [
+        {
+          "id": "outlook",
+          "name": "Buffer outlook"
+        },
+        {
+          "id": "cascade",
+          "name": "Cascading impacts"
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "name": "Stress-test and decide",
+      "question": "Which response works, and when must we act?",
+      "covers": "Anticipatory capacity: decision windows, costs, who pays",
+      "steps": [
+        {
+          "id": "test",
+          "name": "Stress test"
+        }
+      ]
+    },
+    {
+      "id": "transform",
+      "name": "Transform",
+      "question": "How do we reduce the vulnerability itself?",
+      "covers": "Transformative capacity: redesign and investment",
+      "steps": [
+        {
+          "id": "res",
+          "name": "Building resilience"
+        }
+      ]
+    }
+  ],
+  "loop": "Learn and reassess after every event",
+  "goal": {
+    "label": "Resilient and equitable food systems",
+    "text": "Food that stays available, accessible and affordable when shocks arrive"
+  },
+  "loopDetail": "Replay past events, check projections against what happened, and update the indicators, data and models."
+}

@@ -11,6 +11,7 @@ No dates are attached. Each stage depends on partner input.
 - [x] Published on GitHub Pages
 - [x] Self-assembling dashboard: questions first, then one panel at a time
 - [x] Live monitoring from official sources for each scenario
+- [x] Conceptual framework shown first, then kept as a progress strip
 - [ ] Review of wording and scenarios with partners
 - [ ] French version
 - [ ] Independent accessibility review

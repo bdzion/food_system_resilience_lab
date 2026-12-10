@@ -6,10 +6,10 @@
  *   - the dashboard board starts empty and gains one panel, or one element of
  *     a panel, each time the reader presses Continue.
  *
- * Four questions set the scenario. Eight steps then build seven panels, in the
- * order a full assessment would be built: map the system, list the
- * vulnerability indicators, assemble the data, monitor live, project forward,
- * trace cascades, stress-test responses, and plan for resilience.
+ * The board opens on the conceptual framework (data/framework.json): five
+ * stages from understanding vulnerability to transformation. Four questions
+ * set the scenario. Eight steps then build seven panels, stage by stage, and
+ * the framework shrinks to a strip that shows where the reader is.
  *
  * Content lives in data/*.json. Arithmetic lives in model.js. Live feeds are
  * fetched by monitor.js. This file decides what to show, and when.
@@ -18,21 +18,17 @@
 import { simulate, cost, sweepDecisionStep, ledger, expectedCosts, cascadeTiming } from './model.js';
 import { lineChart, sparkline } from './charts.js';
 import { loadMonitoring } from './monitor.js';
+import { frameworkFull, frameworkStrip, stepsOf } from './framework.js';
 import { h, loadJSON, money, plural } from './util.js';
 
 const COLOUR = { plan: '#0A8F86', none: '#B8562A' };
 
-/** The eight steps of the build. */
-const STEPS = [
-  { id: 'map', nav: 'System map' },
-  { id: 'ind', nav: 'Vulnerability indicators' },
-  { id: 'data', nav: 'Data assembly' },
-  { id: 'monitor', nav: 'Live monitoring' },
-  { id: 'outlook', nav: 'Buffer outlook' },
-  { id: 'cascade', nav: 'Cascading impacts' },
-  { id: 'test', nav: 'Stress test' },
-  { id: 'res', nav: 'Building resilience' },
-];
+/**
+ * The eight steps of the build, grouped into the five stages of the
+ * conceptual framework. Read from data/framework.json at start-up:
+ * [{ id, nav, stage }], in order.
+ */
+let STEPS = [];
 
 /**
  * The seven dashboard panels. `from` is the [step, beat] at which a panel
@@ -78,7 +74,7 @@ const state = {
   chance: 0.6,
 };
 
-let DATA, REG;
+let DATA, REG, FW;
 let MON = null; // live monitoring, once loaded
 const root = document.getElementById('app');
 
@@ -86,7 +82,8 @@ init();
 
 async function init() {
   try {
-    [DATA, REG] = await Promise.all([loadJSON('data/storylines.json'), loadJSON('data/indicators.json')]);
+    [DATA, REG, FW] = await Promise.all([loadJSON('data/storylines.json'), loadJSON('data/indicators.json'), loadJSON('data/framework.json')]);
+    STEPS = stepsOf(FW).map((s) => ({ id: s.id, nav: s.name, stage: s.stage }));
   } catch (err) {
     root.replaceChildren(h('p', { class: 'notice' },
       'The stress test could not load its data files. If you opened this page straight from a folder, start a small local web server instead (see the README).'));
@@ -222,15 +219,17 @@ function refreshSentence() {
 /* ---------- the board ---------- */
 
 function board() {
-  const visible = state.phase === 'build' || state.full ? PANELS.filter((p) => reached(...p.from)) : [];
-  const empty = visible.length ? null : h('div', { class: 'board-empty' },
-    h('p', {}, state.phase === 'ready'
-      ? 'The scenario is set. The dashboard will now be built here, one panel at a time.'
-      : 'Your dashboard will be built here, one panel at a time, as you answer the questions.'));
+  const building = state.phase === 'build' || state.full;
+  const visible = building ? PANELS.filter((p) => reached(...p.from)) : [];
+  // Before the build: the whole framework, so the reader sees the path first.
+  // During and after it: a compact strip that says which stage they are in.
   return h('section', { class: 'board', 'aria-label': 'Your dashboard' },
-    h('div', { class: 'board-head' }, sentence()),
-    h('div', { class: 'board-grid' }, ...visible.map(shell)),
-    empty);
+    // On the opening screen the sentence is still empty, so the framework stands alone.
+    state.phase === 'intro' ? null : h('div', { class: 'board-head' }, sentence()),
+    building
+      ? frameworkStrip(FW, state.step, state.furthest, state.full, (i) => goStep(i))
+      : frameworkFull(FW, { startHere: state.phase === 'ready', animate: state.phase === 'intro' }),
+    building ? h('div', { class: 'board-grid' }, ...visible.map(shell)) : null);
 }
 
 function shell(p) {
@@ -324,7 +323,8 @@ function introNarration() {
   return h('aside', { class: 'narrator' },
     h('h1', { 'data-focus': '' }, 'Shocks to the food system are inevitable. Crises are not.'),
     h('p', { class: 'lede' }, 'What separates the two is the buffers in place, and how early we act.'),
-    h('p', {}, 'This site builds a food-system stress test with you. Four short questions set the scenario. Eight steps then assemble a dashboard on the board, one panel at a time.'),
+    h('p', {}, 'This site builds a food-system stress test with you. The board shows the path it follows: five stages, from understanding where the food system is vulnerable to deciding what to do about it.'),
+    h('p', {}, 'Four short questions set the scenario. You then build each stage yourself, one panel at a time, until the dashboard is complete.'),
     h('div', { class: 'controls' },
       h('button', { class: 'btn primary', onclick: () => { state.phase = 'questions'; render(); } }, 'Start')),
     h('ul', { class: 'facts' },
@@ -377,7 +377,8 @@ function readyNarration() {
   return h('aside', { class: 'narrator' },
     h('h1', { 'data-focus': '' }, 'Your scenario is set'),
     h('p', { class: 'lede' }, 'The question at the top of the board is the one we will test.'),
-    h('p', {}, 'Next, we build the dashboard that answers it. Each click adds one panel, or one piece of a panel, so you can follow the reasoning as the picture grows.'),
+    h('p', {}, 'We begin with stage 1: understanding where the system is vulnerable. Each click adds one panel, or one piece of a panel, so you can follow the reasoning as the picture grows.'),
+    h('p', { class: 'meta' }, 'The framework shrinks to a strip at the top of the board, so you can always see which stage you are in.'),
     h('div', { class: 'controls' },
       h('button', { class: 'btn quiet', onclick: () => { state.phase = 'questions'; state.q = 3; state.duration = null; render(); } }, 'Back'),
       h('button', { class: 'btn primary', onclick: () => {
@@ -397,7 +398,8 @@ function buildNarration() {
 
   const progress = h('ol', { class: 'progress', 'aria-label': 'Steps' }, ...STEPS.map((s, i) => {
     const cls = i === state.step ? 'current' : i <= state.furthest ? 'done' : 'todo';
-    return h('li', { class: cls, title: s.nav },
+    const newStage = i > 0 && s.stage !== STEPS[i - 1].stage ? ' stage-start' : '';
+    return h('li', { class: cls + newStage, title: s.nav },
       i <= state.furthest && i !== state.step
         ? h('button', { onclick: () => goStep(i), 'aria-label': `Step ${i + 1}: ${s.nav}` }, String(i + 1))
         : h('span', { ...(i === state.step ? { 'aria-current': 'step' } : {}), 'aria-label': `Step ${i + 1}: ${s.nav}` }, String(i + 1)));
@@ -410,6 +412,7 @@ function buildNarration() {
   return h('aside', { class: 'narrator' },
     h('div', { class: 'progress-row' }, progress,
       h('button', { class: 'linkish small', onclick: restart }, 'Start again')),
+    h('p', { class: 'stage-line' }, `Stage ${def.stage + 1} of ${FW.stages.length}: ${FW.stages[def.stage].name}`),
     h('p', { class: 'count' }, `Step ${state.step + 1} of ${STEPS.length}: ${def.nav}`),
     h('div', { class: 'narration' }, ...beats.slice(0, shown).map((b, i) => {
       const el = h('div', { class: 'beat' }, ...b);

@@ -152,3 +152,12 @@ test('live monitoring configuration matches the storylines, registry and snapsho
     assert.equal(!!i.monitored, live, `${i.id}: "monitored" flag disagrees with monitoring.json`);
   }
 });
+
+test('the framework lists every step once, in the order the page builds them', () => {
+  const fw = JSON.parse(readFileSync(new URL('../data/framework.json', import.meta.url)));
+  const app = readFileSync(new URL('../assets/js/app.js', import.meta.url), 'utf8');
+  const ids = fw.stages.flatMap((s) => s.steps.map((st) => st.id));
+  assert.deepEqual(ids, ['map', 'ind', 'data', 'monitor', 'outlook', 'cascade', 'test', 'res']);
+  for (const id of ids) assert.match(app, new RegExp(`\\n  ${id}\\(\\) \\{`), `app.js has no narration for step ${id}`);
+  for (const s of fw.stages) assert.ok(s.name && s.question && s.covers && s.steps.length, `stage ${s.id} is incomplete`);
+});

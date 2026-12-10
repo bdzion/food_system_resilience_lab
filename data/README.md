@@ -21,6 +21,16 @@ full citation says otherwise. At present none does.
 
 | `indicators[].monitored` | `true` if a live feed in `monitoring.json` covers this indicator (checked by the tests) |
 
+## framework.json
+
+| Field | Meaning |
+|-------|---------|
+| `title` | Heading of the framework overview |
+| `pressures`, `goal` | The bands at the top (shocks and stressors) and bottom (the goal) |
+| `stages[]` | Five stages, each with `name`, `question`, `covers` (the concepts it addresses) and `steps` |
+| `stages[].steps[]` | `id` and `name` of each step. The ids must match the narration in `assets/js/app.js`; the tests check this |
+| `loop`, `loopDetail` | Label for the learning loop, and the longer description shown on hover |
+
 ## monitoring.json
 
 | Field | Meaning |

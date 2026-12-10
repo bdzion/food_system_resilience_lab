@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0 — 2026-12-10
+
+- The stress test now opens on the conceptual framework instead of an empty
+  board: shocks and stressors, five stages (understand vulnerability, monitor
+  buffers, anticipate, stress-test and decide, transform), the goal, and a
+  learning loop
+- During the build the framework becomes a progress strip on the board, and
+  the narration names the current stage
+- The Blueprint page shows the same framework, replacing the separate cycle
+  diagram
+- The empty scenario sentence is hidden on the opening screen
+
 ## 0.3.1 — 2026-12-10
 
 - Renamed the project Food System Resilience Lab, to match the repository

@@ -11,10 +11,16 @@ The site does two jobs:
 
 ## Design principles
 
-- **Start with an empty board, not a full dashboard.** Like a speaker who
-  starts with an almost empty slide, the page opens with a question. Four
-  answers set the scenario; eight steps then place panels on the board one
-  at a time.
+- **Show the map before the journey.** The board opens on the conceptual
+  framework (`data/framework.json`): five stages between shocks and the goal,
+  each with the question it answers and the steps it contains. Showing the
+  structure first gives readers a frame to hang each new panel on (an
+  "advance organizer"; Ausubel, 1960, https://doi.org/10.1037/h0046669). The
+  framework is kept to five stages so it does not become the busy slide it
+  replaces.
+- **Then build, one panel at a time.** Four answers set the scenario; eight
+  steps place panels on the board. The framework shrinks to a strip at the
+  top of the board that marks the current stage.
 - **A speaker and a slide.** A narration column explains each addition as it
   appears. Earlier panels step back so the eye goes to the new element. On
   narrow screens the explanation travels with the Continue button.
@@ -40,6 +46,7 @@ The site does two jobs:
 data/*.json  ──►  assets/js/app.js  ──►  the page
                         │
                         ├── assets/js/model.js    (calculation, pure functions)
+                        ├── assets/js/framework.js (framework overview and strip)
                         ├── assets/js/monitor.js  (live feeds, dated fallback)
                         └── assets/js/charts.js   (drawing)
 
