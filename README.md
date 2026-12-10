@@ -1,8 +1,8 @@
-# Food System Resilience Observatory
+# Food System Resilience Lab
 
 **Shocks to the food system are inevitable. Crises are not.**
 
-**Live site: [bdzion.github.io/food_system_resilience_observatory](https://bdzion.github.io/food_system_resilience_observatory/)**
+**Live site: [bdzion.github.io/food_system_resilience_lab](https://bdzion.github.io/food_system_resilience_lab/)**
 
 A drought, a rail stoppage or a power failure need not become a food crisis.
 What decides the outcome is the buffers in place (stocks, spare capacity,
@@ -73,20 +73,20 @@ prices) are listed on the site as planned.
 
 ### Other pages
 
-- **[Blueprint](https://bdzion.github.io/food_system_resilience_observatory/blueprint.html)**:
+- **[Blueprint](https://bdzion.github.io/food_system_resilience_lab/blueprint.html)**:
   the full design, how it builds on earlier prototypes, and how it would be
   validated.
-- **[Indicator registry](https://bdzion.github.io/food_system_resilience_observatory/indicators.html)**:
+- **[Indicator registry](https://bdzion.github.io/food_system_resilience_lab/indicators.html)**:
   44 candidate indicators in 14 domains, 12 of them already monitored automatically, grouped by role (shocks and stressors,
   exposure and sensitivity, absorptive, adaptive, anticipatory and
   transformative capacity, and food security outcomes), with candidate sources
   and data gaps.
-- **[About](https://bdzion.github.io/food_system_resilience_observatory/about.html)**:
+- **[About](https://bdzion.github.io/food_system_resilience_lab/about.html)**:
   scope, limits and key terms.
 
 ## Related prototypes
 
-The observatory is designed to connect earlier work from the same team:
+The lab is designed to connect earlier work from the same team:
 
 - [Granary Risk Assessment Dashboard](https://feeding9billion-cmyk.github.io/Granary_Risk_Dashboard/): vulnerability register and cascade scenarios
 - [Canada Food System Observatory](https://bdzion.github.io/canada-food-system-observatory/): automated official data and transmission chains; supplies the Live monitoring panel

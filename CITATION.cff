@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use or refer to this prototype, please cite it as below."
-title: "Food System Resilience Observatory: a guided food-system stress test"
+title: "Food System Resilience Lab: a food-system stress test that builds its dashboard one panel at a time"
 type: software
 authors:
   - family-names: "Bodrud-Doza"
     given-names: "Md"
     affiliation: "Arrell Food Institute, University of Guelph"
-version: 0.3.0
-date-released: 2026-12-08
-repository-code: "https://github.com/bdzion/food_system_resilience_observatory"
-url: "https://bdzion.github.io/food_system_resilience_observatory/"
+version: 0.3.1
+date-released: 2026-12-10
+repository-code: "https://github.com/bdzion/food_system_resilience_lab"
+url: "https://bdzion.github.io/food_system_resilience_lab/"

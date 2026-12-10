@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 — 2026-12-10
+
+- Renamed the project Food System Resilience Lab, to match the repository
+  (`bdzion/food_system_resilience_lab`); the site now lives at
+  https://bdzion.github.io/food_system_resilience_lab/
+
 ## 0.3.0 — 2026-12-08
 
 - Redesigned the stress test as a dashboard that builds itself: a narration

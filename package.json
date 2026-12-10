@@ -1,6 +1,6 @@
 {
-  "name": "food-system-resilience-observatory",
-  "version": "0.3.0",
+  "name": "food-system-resilience-lab",
+  "version": "0.3.1",
   "private": true,
   "description": "A food-system stress test that builds its dashboard one panel at a time: vulnerability indicators, data, live monitoring, projections, cascades and anticipatory action.",
   "type": "module",

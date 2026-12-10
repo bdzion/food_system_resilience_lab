@@ -34,7 +34,7 @@ HEADLINE_FIELDS = (
 def load_source(path: str | None, url: str) -> dict:
     if path:
         return json.loads(Path(path).read_text(encoding="utf-8"))
-    req = urllib.request.Request(url, headers={"User-Agent": "food-system-resilience-observatory"})
+    req = urllib.request.Request(url, headers={"User-Agent": "food-system-resilience-lab"})
     with urllib.request.urlopen(req, timeout=60) as resp:  # noqa: S310 (fixed https URL from config)
         return json.loads(resp.read().decode("utf-8"))
 
