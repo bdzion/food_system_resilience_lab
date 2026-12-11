@@ -73,6 +73,11 @@ function normalise(ind) {
     warnings: head.warnings,
     screenLabel: screen.rung_label ?? null,
     flagged: !!screen.worth_a_look,
+    // The observatory adds a lateness note when its source has fallen behind.
+    // It sits at the end of the headline text, which the card trims to one
+    // sentence, so it is carried separately and always shown.
+    late: head.late_note ?? null,
+    observationEnd: head.observation_end ?? null,
   };
 }
 

@@ -720,12 +720,14 @@ function fillMon(body) {
       text = `${MON.weather.total} weather alerts were in effect across Canada when this page opened, including ${MON.weather.warnings} warnings.`;
       screen = 'Checked live with Environment and Climate Change Canada';
     }
-    return h('li', { class: `feed${f?.flagged ? ' flagged' : ''}` },
+    const late = id === 'weather_alerts' && MON.weather ? null : f?.late;
+    return h('li', { class: `feed${f?.flagged ? ' flagged' : ''}${late ? ' late' : ''}` },
       h('div', { class: 'feed-head' }, h('h3', {}, cfg.label), h('span', { class: 'tag observed' }, 'Observed')),
+      late ? h('p', { class: 'late-line', role: 'note' }, h('strong', {}, 'Out of date. '), late) : null,
       h('p', {}, text),
       f?.spark?.length > 2 ? sparkline(f.spark, `Recent trend in ${cfg.label.toLowerCase()}, oldest to latest`) : null,
       screen ? h('p', { class: 'screen-line' }, screen) : null,
-      h('p', { class: 'meta' }, 'Source: ', cfg.source));
+      h('p', { class: 'meta' }, f?.periodLabel ? `Latest figure: ${f.periodLabel}. ` : '', 'Source: ', cfg.source));
   });
 
   let coverage = null;

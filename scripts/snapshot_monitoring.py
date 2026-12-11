@@ -27,7 +27,7 @@ OUT = ROOT / "data" / "monitoring-snapshot.json"
 HEADLINE_FIELDS = (
     "state", "direction", "value", "unit", "period_label", "observation_end",
     "vs_median_pct", "vs_year_ago_pct", "n_years", "text", "spark", "warnings",
-    "by_province",
+    "by_province", "late_note", "late_source",
 )
 
 
