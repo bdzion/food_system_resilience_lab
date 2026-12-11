@@ -344,6 +344,8 @@ button.option:hover { border-color: var(--deep); background: #f7fbfa; }
 .feed .spark { width: 100%; max-width: 12rem; height: auto; margin: 0.1rem 0 0.35rem; }
 .screen-line { font-weight: 600; color: var(--ink); }
 .feed.flagged .screen-line { color: var(--watch); }
+.feed.late { border-top-style: dashed; }
+.late-line { background: #fff4e0; border-left: 3px solid #b45309; padding: 0.3rem 0.5rem; color: #5c2d00; }
 .feed .meta { margin-top: auto; font-size: 0.8rem; }
 
 /* ---------- cascading impacts ---------- */

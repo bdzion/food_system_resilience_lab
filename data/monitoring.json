@@ -11,8 +11,8 @@
   },
   "feeds": {
     "rail_freight": { "label": "Grain moved by rail", "indicator": "rail-performance", "source": "Statistics Canada, rail freight (table 23-10-0216)" },
-    "grain_stocks": { "label": "Grain in elevators and terminals", "indicator": "grain-stocks", "source": "Canadian Grain Commission, Grain Statistics Weekly" },
-    "grain_exports": { "label": "Grain shipped through ports", "indicator": "port-delays", "source": "Canadian Grain Commission, Grain Statistics Weekly" },
+    "grain_stocks": { "label": "Grain in elevators and terminals", "indicator": "grain-stocks", "source": "Canadian Grain Commission, Grain Statistics Weekly (commercial stocks)" },
+    "grain_exports": { "label": "Grain exported from port terminals", "indicator": "port-delays", "source": "Canadian Grain Commission, Grain Statistics Weekly (terminal exports only; the Commission's all-exports summary is a little higher)" },
     "diesel": { "label": "Diesel prices", "indicator": "fuel-energy", "source": "Statistics Canada, monthly average retail prices (table 18-10-0001)" },
     "world_fertilizer": { "label": "World fertilizer prices", "indicator": "fertilizer-price", "source": "World Bank, commodity price data (Pink Sheet)" },
     "farm_inputs": { "label": "Farm input prices in Canada", "indicator": "fertilizer-price", "source": "Statistics Canada, farm input price index (table 18-10-0258)" },
